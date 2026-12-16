@@ -1,0 +1,11 @@
+Wed Dec 16 14:52:23 UTC 2026
+{
+  "connector": "RUNNING",
+  "tasks": [
+    "RUNNING"
+  ]
+}
+vin.crm.accounts snapshot=208
+vin.erp.orders snapshot=2080
+vin.erp.credit_requests snapshot=312
+CP2 source UPDATE observed through Debezium/Kafka in 3s at offset 208; fixture restored

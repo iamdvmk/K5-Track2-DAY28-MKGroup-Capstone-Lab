@@ -1,0 +1,2 @@
+day28_cdc_to_gold      | /opt/airflow/dags/day28_data.py | airflow | None
+day28_policy_to_qdrant | /opt/airflow/dags/day28_data.py | airflow | None

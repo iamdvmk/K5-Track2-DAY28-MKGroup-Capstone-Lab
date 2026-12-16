@@ -1,1 +1,145 @@
-services: {}
+x-pipeline-image: &pipeline-image
+  image: day28-data-pipeline:local
+  build:
+    context: .
+    dockerfile: services/pipeline/Dockerfile
+
+x-airflow: &airflow
+  image: apache/airflow:2.11.1-python3.11
+  profiles: [data]
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD}@postgres:5432/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${PIPELINE_TOKEN}
+    AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.session
+    PIPELINE_URL: http://pipeline:8000
+    PIPELINE_TOKEN: ${PIPELINE_TOKEN}
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags:ro
+  networks: [core-net]
+  mem_limit: 1500m
+
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    profiles: [data]
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_NUM_PARTITIONS: "1"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    networks: [core-net]
+    mem_limit: 1200m
+    healthcheck:
+      test: [CMD, /opt/kafka/bin/kafka-topics.sh, --bootstrap-server, kafka:9092, --list]
+      interval: 15s
+      timeout: 12s
+      retries: 15
+
+  connect:
+    image: quay.io/debezium/connect:3.2.0.Final
+    profiles: [data]
+    depends_on:
+      kafka: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: day28-connect
+      CONFIG_STORAGE_TOPIC: day28-connect-configs
+      OFFSET_STORAGE_TOPIC: day28-connect-offsets
+      STATUS_STORAGE_TOPIC: day28-connect-status
+      CONFIG_STORAGE_REPLICATION_FACTOR: "1"
+      OFFSET_STORAGE_REPLICATION_FACTOR: "1"
+      STATUS_STORAGE_REPLICATION_FACTOR: "1"
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx640m
+    ports: ["127.0.0.1:28115:8083"]
+    networks: [core-net]
+    mem_limit: 1300m
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:8083/connectors]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  register-cdc:
+    <<: *pipeline-image
+    profiles: [data]
+    command: [python, register_cdc.py]
+    depends_on:
+      connect: {condition: service_healthy}
+    environment:
+      DATA_SEED: ${DATA_SEED:-28}
+      SEED_DATABASE_URL: postgresql://postgres:${PG_ADMIN_PASSWORD}@postgres:5432/capstone
+      CDC_PASSWORD: ${CDC_PASSWORD}
+    networks: [core-net]
+    mem_limit: 256m
+
+  pipeline:
+    <<: *pipeline-image
+    profiles: [data]
+    depends_on:
+      register-cdc: {condition: service_completed_successfully}
+      minio-init: {condition: service_completed_successfully}
+      qdrant: {condition: service_healthy}
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      S3_ENDPOINT: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      INGEST_DATABASE_URL: postgresql://ingest:${INGEST_DB_PASSWORD}@postgres:5432/capstone
+      PIPELINE_TOKEN: ${PIPELINE_TOKEN}
+      PIPELINE_LLM_KEY: ${PIPELINE_LLM_KEY:-}
+      LITELLM_BASE_URL: http://litellm:4000
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      TOKENIZER_PATH: /models/paraphrase-multilingual-MiniLM-L12-v2/tokenizer.json
+    volumes:
+      - ./contracts:/app/contracts:ro
+      - ./data/docs:/app/docs:ro
+      - ./models:/models:ro
+    ports: ["127.0.0.1:28116:8000"]
+    networks: [core-net, obs-net]
+    mem_limit: 2g
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  airflow-webserver:
+    <<: *airflow
+    depends_on: {pipeline: {condition: service_healthy}}
+    command: [bash, -ec, airflow db migrate && exec airflow webserver]
+    ports: ["127.0.0.1:28102:8080"]
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:8080/health]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+  airflow-scheduler:
+    <<: *airflow
+    depends_on: {airflow-webserver: {condition: service_healthy}}
+    command: [scheduler]
+    healthcheck:
+      test: [CMD-SHELL, 'airflow jobs check --job-type SchedulerJob --hostname "$$HOSTNAME"']
+      interval: 30s
+      timeout: 15s
+      retries: 8
+
+volumes:
+  kafka-data: {}
