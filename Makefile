@@ -1,4 +1,4 @@
-.PHONY: help env models up status verify verify-cp1 test stop clean
+.PHONY: help env models up status verify verify-cp1 verify-sandbox test stop clean
 SHELL := /bin/bash
 DC := docker compose
 .DEFAULT_GOAL := help
@@ -24,7 +24,10 @@ status:
 verify-cp1:
 	@bash scripts/verify-cp1.sh
 
-verify: verify-cp1     # CP2..CP6 thêm dần: verify-cp2 (Phát), verify-cp4 (Thành)...
+verify-sandbox:
+	@bash scripts/verify-sandbox.sh
+
+verify: verify-cp1 verify-sandbox     # CP2..CP6 thêm dần: verify-cp2 (Phát), verify-cp4 (Thành)...
 
 test:
 	@echo "CP7: tests/acceptance (chưa có)"; exit 1
