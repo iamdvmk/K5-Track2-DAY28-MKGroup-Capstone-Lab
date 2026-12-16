@@ -10,12 +10,7 @@ env:
 	@bash scripts/init-env.sh
 
 models:
-	@test -f models/paraphrase-multilingual-MiniLM-L12-v2/config.json && echo "Mô hình đã có" || \
-	docker run --rm -v "$(PWD)/models:/models" python:3.12-slim sh -c "\
-	  pip install -q 'huggingface_hub>=0.34' && \
-	  hf download sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 \
-	    --local-dir /models/paraphrase-multilingual-MiniLM-L12-v2 \
-	    --exclude 'onnx/*' 'openvino/*' '*.h5' '*.ot' 'tf_model*' 'flax_model*'"
+	@bash scripts/download-model.sh
 
 up: env models
 	@test -f .llm.env || { echo "Thiếu .llm.env (LLM_API_KEY, LLM_MODEL)"; exit 1; }

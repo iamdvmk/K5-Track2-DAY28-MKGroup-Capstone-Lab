@@ -5,6 +5,7 @@
 - Service Python tự build: listen 0.0.0.0:8000 trong container; có GET /health -> {"status":"ok"} và GET /metrics
 - Cổng host (127.0.0.1): agent-api 28101, airflow 28102, minio 28103/28104, grafana 28105, prometheus 28106, qdrant 28107, litellm 28108, langfuse 28109, research-agent 28111, mcp-data 28112, mcp-knowledge 28113, mcp-actions 28114, connect 28115, pipeline 28116
 - Mạng: core-net (postgres, kafka, minio, qdrant, pipeline, connect, airflow, mcp-*), agents-net (litellm, mcp-*, agent-api, research-agent, sandbox-runner, qdrant), obs-net (prometheus + mọi service có /metrics), models (vllm-embedding, litellm), sandbox-net (sandbox-runner)
+- Bind mount cấu hình: mount THƯ MỤC, không mount từng file (Docker Desktop/WSL mất mount khi file bị ghi đè); đổi cấu hình -> docker compose up -d --force-recreate <service>
 
 ## 2. URL nội bộ
 | Biến | Giá trị |
@@ -48,7 +49,7 @@ Không service nào đọc .llm.env ngoài litellm.
 - research-agent tự issue token role=research, ttl 120 s
 
 ## 6. Định nghĩa nghiệp vụ
-- confirmed_total_vnd = tổng amount_vnd của đơn có status ∈ ☐ {confirmed}  ☐ {confirmed, paid}
+- confirmed_total_vnd = tổng amount_vnd của đơn có status ∈ {confirmed, paid}
 - confirmed_orders = số đơn cùng điều kiện trên
 - open_requests = số credit_requests có status = submitted
 - Trần hạn mức: sme 400.000.000 · mid 2.000.000.000 · enterprise 10.000.000.000

@@ -97,7 +97,7 @@ services:
       - --served-model-name
       - embed
       - --max-model-len
-      - "512"
+      - "128"
       - --port
       - "8000"
     environment:
@@ -118,12 +118,12 @@ services:
 
   litellm:
     image: ghcr.io/berriai/litellm:v1.111.0
-    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    command: ["--config", "/app/conf/config.yaml", "--port", "4000"]
     env_file: [.llm.env]          # CHỈ LiteLLM đọc key mô hình
     environment:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
       DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD}@postgres:5432/litellm
-    volumes: ["./infra/litellm/config.yaml:/app/config.yaml:ro"]
+    volumes: ["./infra/litellm:/app/conf:ro"]
     depends_on:
       postgres: { condition: service_healthy }
       vllm-embedding: { condition: service_healthy }

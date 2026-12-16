@@ -1,29 +1,23 @@
 #!/usr/bin/env bash
-# Chờ mọi container của project: healthy, hoặc đã thoát 0 (one-shot). Timeout mặc định 600 s.
+# Đăng ký virtual key (giá trị sinh sẵn trong .env). Chạy lại an toàn.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-TIMEOUT=${TIMEOUT:-600}
-deadline=$(( $(date +%s) + TIMEOUT ))
+set -a; . ./.env; set +a
+BASE=http://127.0.0.1:28108
+AUTH=(-H "Authorization: Bearer $LITELLM_MASTER_KEY" -H "Content-Type: application/json")
 
-while :; do
-  pending=()
-  for cid in $(docker compose ps -aq); do
-    read -r name state health code < <(docker inspect -f \
-      '{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}} {{.State.ExitCode}}' "$cid")
-    name=${name#/}
-    if [[ "$state" == "exited" ]]; then
-      [[ "$code" == "0" ]] || { echo "LỖI: $name thoát mã $code"; docker logs --tail 30 "$cid"; exit 1; }
-    elif [[ "$health" != "healthy" && "$health" != "none" ]]; then
-      pending+=("$name($health)")
-    elif [[ "$state" != "running" ]]; then
-      pending+=("$name($state)")
-    fi
-  done
-  [[ ${#pending[@]} -eq 0 ]] && break
-  (( $(date +%s) > deadline )) && { echo "HẾT GIỜ, còn chờ: ${pending[*]}"; exit 1; }
-  echo "đang chờ: ${pending[*]}"; sleep 5
-done
+register() {  # register ALIAS KEY BUDGET MODELS_JSON
+  local alias=$1 key=$2 budget=$3 models=$4
+  if curl -fsS "${AUTH[@]}" "$BASE/key/info?key=$key" >/dev/null 2>&1; then
+    echo "key $alias: đã có"
+    return
+  fi
+  curl -fsS "${AUTH[@]}" -X POST "$BASE/key/generate" \
+    -d "{\"key\":\"$key\",\"key_alias\":\"$alias\",\"max_budget\":$budget,\"models\":$models}" >/dev/null
+  echo "key $alias: đã tạo (budget $budget USD)"
+}
 
-# Kiểm ngoài cho service không có curl trong image
-curl -fsS http://127.0.0.1:28107/readyz >/dev/null && echo "qdrant /readyz OK"
-echo "Tất cả sẵn sàng"
+register agent-api      "$AGENT_LLM_KEY"    1.0 '["llm","embed"]'
+register research-agent "$RESEARCH_LLM_KEY" 0.5 '["llm","embed"]'
+register pipeline       "$PIPELINE_LLM_KEY" 0.1 '["embed"]'
+register mcp-knowledge  "$MCP_LLM_KEY"      0.1 '["embed"]'
