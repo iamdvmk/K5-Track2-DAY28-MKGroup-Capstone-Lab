@@ -1,1 +1,24 @@
-services: {}
+services:
+  sandbox-runner:
+    profiles: [agents]
+    build: { context: ., dockerfile: services/sandbox-runner/Dockerfile }
+    environment:
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN}
+      SANDBOX_IMAGE: python:3.12-slim
+      SANDBOX_RUNTIME: auto        # runsc nếu Docker có gVisor, ngược lại runc + cờ cứng hóa
+      SANDBOX_TIMEOUT: "10"
+      SANDBOX_MEM: 128m
+      SANDBOX_PIDS: "64"
+      SANDBOX_CPUS: "0.5"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # rủi ro đã biết: ghi vào REPORT mục 6
+    networks: [agents-net, obs-net, sandbox-net]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    # không publish cổng: chỉ agent-api gọi qua mạng nội bộ http://sandbox-runner:8000
