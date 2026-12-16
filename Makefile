@@ -45,3 +45,10 @@ verify-cp4:
 verify-cp4-local:
 	docker build -f services/tools/Dockerfile -t day28-tools:cp4-test .
 	@.venv/bin/python scripts/verify-cp4-local.py
+
+.PHONY: verify-cp5 verify-cp5-local
+verify-cp5:
+	@.venv/bin/python scripts/verify-cp5-connected.py --case read
+
+verify-cp5-local:
+	@.venv/bin/python scripts/verify-cp5-local.py

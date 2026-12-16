@@ -69,3 +69,43 @@ services:
       RESEARCH_LLM_KEY: ${RESEARCH_LLM_KEY}
     networks: [agents-net, obs-net]
     ports: ["127.0.0.1:28111:8000"]
+
+  agent-api:
+    build:
+      context: .
+      dockerfile: services/agent/Dockerfile
+    profiles: [agents]
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      ANALYST_PASSWORD: ${ANALYST_PASSWORD}
+      VIEWER_PASSWORD: ${VIEWER_PASSWORD}
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD}
+      AGENT_LLM_KEY: ${AGENT_LLM_KEY}
+      AGENT_REASONING_EFFORT: ${AGENT_REASONING_EFFORT:-low}
+      LITELLM_BASE_URL: http://litellm:4000
+      LITELLM_MCP_URL: http://litellm:4000/mcp
+      SANDBOX_URL: http://sandbox-runner:8000
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN}
+      RESEARCH_AGENT_URL: http://research-agent:8000
+      A2A_TOKEN: ${A2A_TOKEN}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-http://langfuse-web:3000}
+      PYTHONDONTWRITEBYTECODE: "1"
+    networks: [core-net, agents-net, obs-net]
+    ports: ["127.0.0.1:28101:8000"]
+    mem_limit: 768m
+    read_only: true
+    tmpfs: ["/tmp:size=32m,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+      sandbox-runner: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s

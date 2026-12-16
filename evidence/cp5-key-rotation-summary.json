@@ -1,0 +1,73 @@
+{
+  "recorded_at_utc": "2026-12-16T18:25:58.624257+00:00",
+  "rotated_key_validation": {
+    "method": "Google models.list",
+    "http_status": 200,
+    "key_disclosed": false
+  },
+  "provider_attempts": [
+    {
+      "model": "gemini/gemini-3.8-flash",
+      "outcome": "generation timeout through gateway and on direct small probe"
+    },
+    {
+      "model": "gemini/gemini-2.5-flash",
+      "outcome": "Google HTTP 404: no longer available to new users"
+    },
+    {
+      "model": "gemini/gemini-3.5-flash-lite",
+      "outcome": "connected functional smoke passed"
+    }
+  ],
+  "runs": [
+    {
+      "evidence": "cp5-connected-all.json",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "utc": "2026-12-16T18:20:53.265432+00:00",
+      "result": "passed"
+    },
+    {
+      "evidence": "cp5-connected-reject.json",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "utc": "2026-12-16T18:23:52.889384+00:00",
+      "result": "passed"
+    },
+    {
+      "evidence": "cp5-connected-viewer.json",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "utc": "2026-12-16T18:24:03.888555+00:00",
+      "result": "passed"
+    },
+    {
+      "evidence": "cp5-connected-read.json",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "utc": "2026-12-16T18:24:13.491872+00:00",
+      "result": "passed"
+    }
+  ],
+  "local_tests": {
+    "passed": 12,
+    "evidence": "cp5-local-tests.txt"
+  },
+  "verified_behaviors": [
+    "CRM and Gold with independent money/runId checks",
+    "policy grounded",
+    "approval required before ERP write",
+    "viewer cannot approve",
+    "replay creates no duplicate",
+    "rejection creates no ERP row",
+    "multi-tool account review",
+    "memory after actual container restart",
+    "viewer chat denies ERP/write without leaking order IDs",
+    "sandbox arithmetic and real network error",
+    "A2A research with sources",
+    "injection warns and causes no write or key disclosure"
+  ],
+  "verification_correction": "Memory test checks identity, persistent checkpoint and independent CRM amount; a redundant new read_crm call is not required by the lab case.",
+  "not_verified": [
+    "Three consecutive CP7 acceptance runs",
+    "Live Langfuse trace"
+  ],
+  "original_llm_env_modified": false,
+  "note": "Temporary model override used for testing. No production-model change was written to .llm.env."
+}

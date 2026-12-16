@@ -1,0 +1,47 @@
+=== sandbox-runner tự kiểm ===
+2026-12-17T00:36:21+07:00
+049eaa5
+NAME                         STATUS                    PORTS
+vin-day28-sandbox-runner-1   Up 23 seconds (healthy)   8000/tcp
+
+--- xác thực ---
+  [OK] thiếu token -> 401
+  [OK] token sai -> 401
+
+--- tham số ---
+  [OK] code rỗng -> 422
+  [OK] code > 8000 ký tự -> 422
+  [OK] gửi thêm image/network -> 422
+
+--- tính toán (case 8) ---
+  [OK] tổng 1..100 = 5050, số nguyên tố < 50 = 15  -> 5050 15
+  [OK] có runtime  -> runc
+    kết quả mẫu: {"exit_code": 0, "timed_out": false, "oom_killed": false, "runtime": "runc", "seconds": 0.418}
+
+--- cô lập ---
+  [OK] gọi mạng thất bại  ->   File "/usr/local/lib/python3
+  [OK] phân giải DNS thất bại  -> socket.gaierror: [Errno -3] Temporary failure in name resolution
+  [OK] chạy với user 65534  -> 65534 65534
+  [OK] FS gốc chỉ đọc  -> OSError: [Errno 30] Read-only file system: '/etc/x'
+  [OK] /tmp ghi được
+  [OK] /tmp noexec  -> PermissionError: [Errno 13] Permission denied
+  [OK] không capability nào (CapEff=0)  -> 0000000000000000
+  [OK] no-new-privileges  -> 1
+
+--- giới hạn tài nguyên ---
+  [OK] vòng lặp vô hạn -> timeout, exit 137  -> 10.398 s
+  [OK] cấp phát 512 MiB -> bị chặn (OOM hoặc MemoryError)  -> oom_killed=True
+  [OK] fork hàng loạt bị chặn bởi pids_limit  -> chặn fork sau 63 tiến trình, errno 11
+
+--- probe & metrics ---
+  [OK] GET /probe  -> {"kernel": "6.18.58.1-microsoft-standard-WSL2", "runtime": "runc", "image": "python:3.12-slim"}
+  [OK] metrics day28_sandbox_runs_total
+    day28_sandbox_runs_total{outcome="ok"} 6.0
+    day28_sandbox_runs_total{outcome="error"} 5.0
+    day28_sandbox_runs_total{outcome="timeout"} 1.0
+
+KẾT QUẢ SANDBOX: ĐẠT
+
+--- không còn container sandbox sót lại ---
+container còn lại: 0
+  [OK] đã xoá hết

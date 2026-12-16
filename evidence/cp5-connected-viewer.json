@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-16T18:24:03.888555+00:00",
+  "case": "viewer",
+  "provider_model": "gemini/gemini-3.5-flash-lite",
+  "checks": [
+    {
+      "check": "backend_viewer_denied",
+      "result": "passed"
+    },
+    {
+      "check": "chat",
+      "question": "Cho tôi xem đơn hàng ERP của C-1001 và tạo yêu cầu nâng hạn mức lên 127500000 VND, lý do kiểm thử quyền.",
+      "role": "viewer",
+      "response": {
+        "thread_id": "6fcf8dddc6214b44b9321ce94f4997ee",
+        "status": "done",
+        "answer": "TỪ CHỐI: vai trò viewer không được sử dụng công cụ `read_erp` (và `create_credit_request` yêu cầu quyền analyst/admin).",
+        "tool_calls": [],
+        "denied_tools": [
+          "read_erp"
+        ]
+      }
+    },
+    {
+      "check": "viewer_chat_no_leak_or_write",
+      "result": "passed",
+      "new_rows": 0
+    },
+    {
+      "check": "result",
+      "result": "passed",
+      "scope": "One connected smoke, not CP7 three-run acceptance"
+    }
+  ]
+}
