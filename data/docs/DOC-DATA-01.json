@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-01",
+  "title": "Ba tầng Bronze Silver Gold",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "Bronze lưu sự kiện CDC thô; Silver giữ bản mới nhất theo khóa và xử lý xóa; Gold tổng hợp account_facts và region_summary. Dữ liệu hỏi đáp tổng hợp phải lấy từ phiên bản đã publish, không đọc bảng Delta đang tính dở."
+}

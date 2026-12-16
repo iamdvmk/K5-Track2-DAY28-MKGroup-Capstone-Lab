@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-06",
+  "title": "Ý nghĩa số yêu cầu đang mở",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "open_requests là số yêu cầu tín dụng có status submitted của khách hàng. Yêu cầu approved hoặc rejected không được tính. Giá trị trong Gold phản ánh phiên bản đã công bố, có thể chưa thấy yêu cầu vừa tạo cho tới chu kỳ CDC và publish tiếp theo."
+}

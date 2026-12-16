@@ -1,0 +1,7 @@
+{
+  "id": "DOC-AGENT-06",
+  "title": "Giới hạn tạo yêu cầu và xét chính sách",
+  "category": "agent",
+  "min_role": "analyst",
+  "content": "Giới hạn kỹ thuật create_credit_request là 0 < requested_vnd <= 5.000.000.000 VND; idempotency_key dài 8 đến 80 ký tự. Điều kiện đủ hồ sơ, mức tăng 20% và trần phân khúc là tiêu chí xét chính sách riêng; tạo bản ghi submitted không chứng minh đã đáp ứng tiêu chí phê duyệt."
+}

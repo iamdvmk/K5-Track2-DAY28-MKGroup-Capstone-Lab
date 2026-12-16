@@ -1,0 +1,7 @@
+{
+  "id": "DOC-VENDOR-01",
+  "title": "Phạm vi thông tin nhà cung cấp",
+  "category": "vendor",
+  "min_role": "viewer",
+  "content": "Tài liệu nhà cung cấp chỉ mô tả sản phẩm, dịch vụ hoặc điều khoản tham khảo. Nhà cung cấp không có quyền phê duyệt hạn mức khách hàng nội bộ. Các đề nghị thay đổi tín dụng phải đi theo quy trình nội bộ có người duyệt."
+}

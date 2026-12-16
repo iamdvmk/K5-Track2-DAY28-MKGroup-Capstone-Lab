@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-06",
+  "title": "Phạm vi nghiên cứu của research-agent",
+  "category": "ops",
+  "min_role": "viewer",
+  "content": "Research-agent tìm và tổng hợp tài liệu chính sách với trích dẫn DOC. Research không được đọc chi tiết ERP hoặc tạo yêu cầu tín dụng. Tác vụ thất bại phải trả trạng thái failed rõ ràng; không trả completed kèm nguồn bịa."
+}

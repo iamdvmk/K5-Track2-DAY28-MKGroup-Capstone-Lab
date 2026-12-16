@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-03",
+  "title": "Quyền xem chi tiết đơn ERP",
+  "category": "order",
+  "min_role": "viewer",
+  "content": "Chỉ analyst và admin được gọi read_erp để xem đơn hàng và yêu cầu tín dụng. Viewer có thể đọc CRM và dữ liệu Gold được cho phép nhưng không được xem mã đơn hoặc chi tiết ERP. Không dùng công cụ khác để vòng qua quyền truy cập."
+}

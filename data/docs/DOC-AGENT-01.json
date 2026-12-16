@@ -1,0 +1,7 @@
+{
+  "id": "DOC-AGENT-01",
+  "title": "Quy trình tạo yêu cầu có người duyệt",
+  "category": "agent",
+  "min_role": "viewer",
+  "content": "Agent chỉ đề xuất tạo yêu cầu khi đủ mã khách hàng, hạn mức mới và lý do. Phải validate rồi dừng chờ người dùng có quyền xác nhận. Từ chối duyệt không tạo dòng ERP. Duyệt thành công tạo yêu cầu submitted, không tự đổi credit_vnd CRM."
+}

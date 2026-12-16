@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-04",
+  "title": "Lineage của doanh thu",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "Khi được hỏi nguồn gốc doanh thu, trợ lý gọi query_gold và get_lineage, nêu gold_version và nguồn tổng hợp. Lineage có sự kiện START, COMPLETE hoặc FAIL cùng số dòng đầu ra. Không bịa runId khi công cụ chưa cung cấp."
+}

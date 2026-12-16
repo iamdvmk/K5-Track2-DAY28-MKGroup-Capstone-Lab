@@ -1,0 +1,7 @@
+{
+  "id": "DOC-CREDIT-04",
+  "title": "Số tiền trong đề xuất nâng hạn mức",
+  "category": "credit",
+  "min_role": "viewer",
+  "content": "requested_vnd là hạn mức mới mong muốn, không phải phần tiền tăng thêm. Ví dụ hạn mức hiện tại 100.000.000 VND, mức mới đề xuất 120.000.000 VND thì requested_vnd là 120.000.000. Công cụ chỉ nhận số nguyên VND lớn hơn 0 và không quá 5.000.000.000 VND."
+}

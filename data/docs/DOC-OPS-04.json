@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-04",
+  "title": "Khởi động lại agent và hội thoại",
+  "category": "ops",
+  "min_role": "viewer",
+  "content": "Hội thoại được lưu checkpoint trong Postgres. Restart agent-api không được làm mất khách hàng đang trao đổi hoặc trạng thái chờ duyệt. Nếu checkpoint không đọc được, trợ lý phải yêu cầu xác định lại khách hàng thay vì đoán."
+}

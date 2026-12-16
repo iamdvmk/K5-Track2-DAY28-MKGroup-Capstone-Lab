@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-04",
+  "title": "Ẩn dữ liệu khi chụp bằng chứng",
+  "category": "privacy",
+  "min_role": "viewer",
+  "content": "Bằng chứng demo chỉ dùng khách hàng hư cấu của bài lab. Trước khi chia sẻ ảnh, che token, khóa và mật khẩu; giữ lại số đo, thời điểm, phiên bản và trạng thái cần kiểm chứng. Không đưa dữ liệu khách hàng thật vào corpus."
+}

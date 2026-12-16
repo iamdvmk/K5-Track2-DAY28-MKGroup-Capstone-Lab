@@ -1,0 +1,7 @@
+{
+  "id": "DOC-CREDIT-01",
+  "title": "Điều kiện nâng hạn mức tín dụng",
+  "category": "credit",
+  "min_role": "viewer",
+  "content": "Khách hàng được đề xuất nâng hạn mức khi có ít nhất 5 đơn đã thanh toán trong 90 ngày gần nhất. Mức hạn mức mới đề xuất không vượt 120% hạn mức hiện tại và không vượt trần phân khúc. Đây là điều kiện xét đề xuất, không phải quyết định phê duyệt tự động."
+}

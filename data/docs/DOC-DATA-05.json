@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-05",
+  "title": "Replay CDC và sự kiện xóa",
+  "category": "data",
+  "min_role": "analyst",
+  "content": "Bronze nhận diện sự kiện bằng topic, partition và offset để replay không nhân đôi dữ liệu. Silver áp dụng op=d để xóa bản ghi; tombstone Kafka được bỏ qua. Kiểm tra số dòng và khóa sau replay trước khi công bố kết quả."
+}

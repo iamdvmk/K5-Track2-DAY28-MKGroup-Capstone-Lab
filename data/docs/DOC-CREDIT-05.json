@@ -1,0 +1,7 @@
+{
+  "id": "DOC-CREDIT-05",
+  "title": "Hồ sơ rà soát tín dụng nội bộ",
+  "category": "credit",
+  "min_role": "analyst",
+  "content": "Analyst rà soát hạn mức CRM, đơn hàng ERP, doanh thu Gold, phiên bản dữ liệu và chính sách trước khi đề xuất. Dùng đơn paid trong 90 ngày để xét điều kiện nâng hạn mức; không thay bằng số confirmed_orders tổng hợp. Không đủ dữ liệu thì nêu rõ, không suy đoán đủ điều kiện."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-06",
+  "title": "Đối chiếu chênh lệch CRM ERP Gold",
+  "category": "order",
+  "min_role": "analyst",
+  "content": "CRM là nguồn hạn mức hiện tại, ERP là nguồn đơn và yêu cầu, Gold là ảnh chụp tổng hợp đã công bố. Chênh lệch có thể do độ trễ CDC hoặc contract chặn publish. Đối chiếu lineage và publication trước khi kết luận sai số; không sửa dữ liệu để ép các nguồn khớp nhau."
+}

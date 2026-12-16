@@ -1,0 +1,7 @@
+{
+  "id": "DOC-AGENT-04",
+  "title": "Chạy tính toán Python an toàn",
+  "category": "agent",
+  "min_role": "viewer",
+  "content": "Trợ lý dùng run_python cho tính toán cần thực thi. Sandbox không có mạng và bị giới hạn tài nguyên. Nếu chương trình gọi mạng thất bại hoặc hết thời gian, báo đúng lỗi thực thi; không dựng kết quả giả hoặc tự đổi sang môi trường có mạng."
+}

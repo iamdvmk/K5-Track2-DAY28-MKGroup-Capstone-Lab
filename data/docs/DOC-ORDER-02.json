@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-02",
+  "title": "Doanh thu xác nhận được tính thế nào",
+  "category": "order",
+  "min_role": "viewer",
+  "content": "confirmed_total_vnd là tổng amount_vnd của các đơn có status confirmed hoặc paid. confirmed_orders là số đơn cùng điều kiện. Đơn draft không được tính. Khi trả lời doanh thu từ Gold, phải nêu gold_version của dữ liệu đã công bố."
+}

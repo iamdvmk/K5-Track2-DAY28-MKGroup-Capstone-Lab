@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-06",
+  "title": "Trích dẫn và giới hạn truy xuất",
+  "category": "privacy",
+  "min_role": "viewer",
+  "content": "Chỉ trích dẫn tài liệu mà công cụ đã trả về trong phạm vi quyền hiện tại. Nếu không tìm thấy tài liệu được phép đọc, nêu thiếu nguồn. Không đoán nội dung tài liệu bị hạn chế hoặc xác nhận chi tiết nhạy cảm từ câu hỏi."
+}

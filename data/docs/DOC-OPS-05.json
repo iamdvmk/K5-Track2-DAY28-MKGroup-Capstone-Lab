@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-05",
+  "title": "Thay API key mô hình",
+  "category": "ops",
+  "min_role": "admin",
+  "content": "API key nhà cung cấp chỉ được cấu hình cho LiteLLM trong file local .llm.env. Khi thay key, tạo lại container LiteLLM để nạp cấu hình. Các service dùng virtual key riêng; không sao chép key nhà cung cấp sang từng MCP server."
+}

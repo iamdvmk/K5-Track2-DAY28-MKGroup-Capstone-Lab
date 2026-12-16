@@ -1,0 +1,7 @@
+{
+  "id": "DOC-VENDOR-06",
+  "title": "Tài liệu hết hiệu lực và thiếu bằng chứng",
+  "category": "vendor",
+  "min_role": "viewer",
+  "content": "Nếu tài liệu không nêu thời hạn hiệu lực hoặc không có nguồn xác nhận, trợ lý phải nêu hạn chế đó. Không tự gắn ngày hiệu lực mới. Chuyển người có trách nhiệm rà soát khi điều khoản mâu thuẫn với chính sách nội bộ."
+}
