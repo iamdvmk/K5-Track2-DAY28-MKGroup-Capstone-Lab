@@ -1,0 +1,7 @@
+{
+  "id": "DOC-VENDOR-05",
+  "title": "Trích dẫn tài liệu nhà cung cấp",
+  "category": "vendor",
+  "min_role": "viewer",
+  "content": "Khi tóm tắt tài liệu nhà cung cấp, trích mã DOC tương ứng và phân biệt thông tin được tài liệu nêu với dữ liệu đã được công cụ nội bộ xác minh. Không trình bày điều khoản nhà cung cấp như chính sách tín dụng nội bộ."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-01",
+  "title": "Kiểm tra sức khỏe dịch vụ",
+  "category": "ops",
+  "min_role": "viewer",
+  "content": "GET /health dùng kiểm tra dịch vụ phản hồi. Trạng thái healthy không chứng minh dữ liệu Gold mới nhất hoặc mọi công cụ đã được phân quyền đúng. Cần kiểm tra publication, metrics và kết quả nghiệp vụ khi đánh giá hệ thống."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "DOC-CREDIT-03",
+  "title": "Ai được phê duyệt hạn mức tín dụng",
+  "category": "credit",
+  "min_role": "viewer",
+  "content": "Chỉ analyst hoặc admin được duyệt thao tác tạo yêu cầu nâng hạn mức. Viewer không được duyệt. Agent phải dừng chờ xác nhận trước khi ghi yêu cầu vào ERP; việc tạo yêu cầu submitted chưa làm thay đổi hạn mức CRM và chưa đồng nghĩa yêu cầu đã được phê duyệt nghiệp vụ."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-02",
+  "title": "Phiên bản dữ liệu đã công bố",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "gold_version xác định phiên bản Gold đã công bố mà câu trả lời sử dụng. Thời điểm published_at và cdc_delay_seconds lấy từ publication. Không tự tăng version hoặc gọi thời gian trả lời là thời gian cập nhật dữ liệu."
+}

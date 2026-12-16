@@ -1,0 +1,7 @@
+{
+  "id": "DOC-AGENT-02",
+  "title": "Idempotency khi gửi lại yêu cầu",
+  "category": "agent",
+  "min_role": "viewer",
+  "content": "Cùng một yêu cầu trong cùng thread, cùng khách hàng, số tiền và lý do phải dùng cùng idempotency_key. Gửi lại phải gọi công cụ để lấy kết quả hiện tại và trả cùng request_id; không tạo dòng thứ hai và không chỉ dựa vào trí nhớ để nói đã ghi."
+}

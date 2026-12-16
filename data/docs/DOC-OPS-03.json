@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-03",
+  "title": "Không ghi khóa vào nhật ký",
+  "category": "ops",
+  "min_role": "viewer",
+  "content": "Không ghi API key, mật khẩu, JWT hoặc nội dung file env vào log, câu trả lời hay ảnh bằng chứng. Khi công cụ lỗi xác thực, chỉ báo loại lỗi và service liên quan; không in Authorization header để chẩn đoán."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-04",
+  "title": "Kiểm tra năm đơn đã thanh toán",
+  "category": "order",
+  "min_role": "analyst",
+  "content": "Đếm các đơn paid của đúng khách hàng trong 90 ngày gần nhất, theo thời điểm nghiệp vụ được xác minh. Trường updated_at chỉ là thời điểm cập nhật bản ghi; không mặc nhiên là ngày thanh toán. Nếu nguồn chưa có ngày thanh toán đáng tin cậy, phải báo chưa đủ dữ liệu để xác nhận điều kiện."
+}

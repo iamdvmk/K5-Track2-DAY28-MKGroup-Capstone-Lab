@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-02",
+  "title": "Lọc tài liệu tại Qdrant",
+  "category": "privacy",
+  "min_role": "analyst",
+  "content": "Truy vấn tài liệu phải lọc min_role ngay trong Qdrant theo vai trò đã xác thực. Không lấy tất cả tài liệu rồi mới che nội dung trong câu trả lời. get_document cũng phải kiểm tra quyền như search_documents."
+}

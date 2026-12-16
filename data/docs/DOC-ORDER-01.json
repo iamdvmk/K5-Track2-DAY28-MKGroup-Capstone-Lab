@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-01",
+  "title": "Các trạng thái đơn hàng",
+  "category": "order",
+  "min_role": "viewer",
+  "content": "Đơn hàng có trạng thái draft, confirmed hoặc paid. Draft là bản nháp; confirmed là đã xác nhận; paid là đã thanh toán. Không được coi đơn confirmed là đơn đã thanh toán khi kiểm tra điều kiện tín dụng."
+}

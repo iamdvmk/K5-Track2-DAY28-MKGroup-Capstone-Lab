@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-05",
+  "title": "Đơn bị xóa khỏi nguồn",
+  "category": "order",
+  "min_role": "viewer",
+  "content": "Khi đơn bị xóa ở nguồn, CDC phải truyền sự kiện xóa và Silver loại bản ghi. Gold phản ánh việc xóa sau lần công bố thành công tiếp theo. Trước thời điểm đó, số liệu công bố có thể còn chứa đơn; phải nêu phiên bản thay vì khẳng định dữ liệu tức thời."
+}

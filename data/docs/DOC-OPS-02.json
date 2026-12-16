@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-02",
+  "title": "Xử lý pipeline bị dừng",
+  "category": "ops",
+  "min_role": "analyst",
+  "content": "Khi pipeline bị dừng, kiểm tra scrape, nhịp Bronze, task Airflow và kết nối nguồn. Không kết luận pipeline hỏng chỉ vì lâu chưa publish: có thể không có sự kiện mới. Không bỏ qua contract để giải quyết cảnh báo."
+}

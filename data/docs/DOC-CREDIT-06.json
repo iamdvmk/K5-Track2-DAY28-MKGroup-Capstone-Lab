@@ -1,0 +1,7 @@
+{
+  "id": "DOC-CREDIT-06",
+  "title": "Hạn mức bằng không và khách hàng chưa hoạt động",
+  "category": "credit",
+  "min_role": "viewer",
+  "content": "Khách hàng có hạn mức bằng 0 không được tự suy ra mức nâng theo quy tắc 120%. Khách paused hoặc pending cần rà soát thủ công bởi analyst trước khi xét đề xuất. Trợ lý cần nêu trường hợp ngoại lệ và yêu cầu bổ sung thông tin, không tự cập nhật CRM."
+}

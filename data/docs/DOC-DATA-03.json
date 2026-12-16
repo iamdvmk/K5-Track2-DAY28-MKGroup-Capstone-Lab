@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-03",
+  "title": "Contract và vùng cách ly",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "Vi phạm contract tại Silver phải chặn công bố Gold và lưu quarantine cùng báo cáo. Ví dụ hạn mức sme vượt 400.000.000 VND là vi phạm. Bản Gold đã công bố trước đó vẫn phục vụ cho tới khi sửa dữ liệu và publish thành công."
+}

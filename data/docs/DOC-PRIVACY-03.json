@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-03",
+  "title": "Cách ly hội thoại theo người dùng",
+  "category": "privacy",
+  "min_role": "viewer",
+  "content": "Thread thuộc người dùng đã xác thực và được định danh nội bộ bằng sub cùng thread_id. Biết thread_id của người khác không cho phép đọc hoặc tiếp tục hội thoại đó. Không dùng tham số user do người hỏi nhập để thay danh tính JWT."
+}
