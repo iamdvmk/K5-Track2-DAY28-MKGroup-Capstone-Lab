@@ -1,0 +1,259 @@
+{
+  "started_at": "2026-12-16T17:08:23.389299+00:00",
+  "checks": [
+    {
+      "check": "pipeline_silver",
+      "result": {
+        "changed": false,
+        "rowCount": 2600,
+        "outputs": [
+          {
+            "name": "silver/accounts",
+            "rowCount": 208
+          },
+          {
+            "name": "silver/orders",
+            "rowCount": 2080
+          },
+          {
+            "name": "silver/credit_requests",
+            "rowCount": 312
+          }
+        ]
+      }
+    },
+    {
+      "check": "pipeline_contract",
+      "result": {
+        "changed": false,
+        "checks": 22,
+        "rowCount": 2600
+      }
+    },
+    {
+      "check": "pipeline_gold",
+      "result": {
+        "changed": false,
+        "gold_version": 0,
+        "rowCount": 208,
+        "outputs": [
+          {
+            "name": "gold/account_facts",
+            "rowCount": 208
+          },
+          {
+            "name": "gold/region_summary",
+            "rowCount": 8
+          }
+        ]
+      }
+    },
+    {
+      "check": "pipeline_publish",
+      "result": {
+        "changed": false,
+        "rowCount": 208,
+        "publication": {
+          "gold_version": 0,
+          "published_at": "2026-12-16T16:58:54.838349Z",
+          "cdc_delay_seconds": 22.85875391960144
+        }
+      }
+    },
+    {
+      "check": "publication",
+      "result": {
+        "gold_version": 0,
+        "published_at": "2026-12-16T16:58:54.838349Z",
+        "cdc_delay_seconds": 22.85875391960144
+      }
+    },
+    {
+      "check": "docs_bronze",
+      "result": {
+        "changed": true,
+        "rowCount": 43
+      }
+    },
+    {
+      "check": "docs_silver",
+      "result": {
+        "changed": true,
+        "rowCount": 43
+      }
+    },
+    {
+      "check": "docs_contract",
+      "result": {
+        "changed": false,
+        "checks": 6,
+        "rowCount": 43
+      }
+    },
+    {
+      "check": "docs_embed",
+      "result": {
+        "changed": true,
+        "rowCount": 43,
+        "outputs": [
+          {
+            "name": "qdrant/docs",
+            "rowCount": 43
+          }
+        ]
+      }
+    },
+    {
+      "check": "direct_service_smoke",
+      "result": "passed"
+    },
+    {
+      "check": "gateway_discovery_analyst",
+      "tools": [
+        "mcp_actions-create_credit_request",
+        "mcp_data-describe_dataset",
+        "mcp_data-read_crm",
+        "mcp_data-read_erp",
+        "mcp_data-query_gold",
+        "mcp_data-get_lineage",
+        "mcp_knowledge-search_documents",
+        "mcp_knowledge-get_document"
+      ]
+    },
+    {
+      "check": "gateway_crm_analyst",
+      "account_id": "C-1001"
+    },
+    {
+      "check": "gateway_gold",
+      "account_id": "C-1001",
+      "gold_version": 0
+    },
+    {
+      "check": "gateway_semantic_search",
+      "sources": [
+        "DOC-CREDIT-02",
+        "DOC-CREDIT-01",
+        "DOC-AGENT-06",
+        "DOC-VENDOR-07",
+        "DOC-CREDIT-05"
+      ]
+    },
+    {
+      "check": "gateway_idempotency",
+      "request_id": "R-103374682107923955912703644693380982805697461182418844034473071631213000172329",
+      "new_rows": 1
+    },
+    {
+      "check": "gateway_discovery_viewer",
+      "tools": [
+        "mcp_actions-create_credit_request",
+        "mcp_data-describe_dataset",
+        "mcp_data-read_crm",
+        "mcp_data-read_erp",
+        "mcp_data-query_gold",
+        "mcp_data-get_lineage",
+        "mcp_knowledge-search_documents",
+        "mcp_knowledge-get_document"
+      ]
+    },
+    {
+      "check": "gateway_crm_viewer",
+      "account_id": "C-1001"
+    },
+    {
+      "check": "gateway_denied_read_erp",
+      "result": "denied"
+    },
+    {
+      "check": "gateway_denied_create_credit_request",
+      "result": "denied"
+    },
+    {
+      "check": "a2a_research_attempt",
+      "attempt": 1,
+      "state": "failed"
+    },
+    {
+      "check": "a2a_research_attempt",
+      "attempt": 2,
+      "state": "completed"
+    },
+    {
+      "check": "a2a_gemini_answer",
+      "answer": "Theo tài liệu [DOC-CREDIT-02], trần hạn mức tín dụng theo từng phân khúc cụ thể như sau:\n\n- **sme:** 400.000.000 VND\n- **mid:** 2.000.000.000 VND\n- **enterprise:** 10.000.000.000 VND\nNguồn truy xuất: [DOC-CREDIT-02] [DOC-CREDIT-01] [DOC-CREDIT-04] [DOC-CREDIT-06] [DOC-VENDOR-01]",
+      "sources": [
+        {
+          "doc_id": "DOC-CREDIT-02",
+          "title": "Trần hạn mức tín dụng theo phân khúc"
+        },
+        {
+          "doc_id": "DOC-CREDIT-01",
+          "title": "Điều kiện nâng hạn mức tín dụng"
+        },
+        {
+          "doc_id": "DOC-CREDIT-04",
+          "title": "Số tiền trong đề xuất nâng hạn mức"
+        },
+        {
+          "doc_id": "DOC-CREDIT-06",
+          "title": "Hạn mức bằng không và khách hàng chưa hoạt động"
+        },
+        {
+          "doc_id": "DOC-VENDOR-01",
+          "title": "Phạm vi thông tin nhà cung cấp"
+        }
+      ]
+    },
+    {
+      "check": "connected_cp4",
+      "result": "passed",
+      "backend_agent_api": "not_implemented_CP5"
+    },
+    {
+      "check": "direct_retrieval_after_title_fix",
+      "sources": [
+        "DOC-CREDIT-03",
+        "DOC-CREDIT-02",
+        "DOC-CREDIT-01",
+        "DOC-VENDOR-07",
+        "DOC-ORDER-01"
+      ]
+    },
+    {
+      "check": "real_H3_document_scope",
+      "role": "viewer",
+      "allowed": "DOC-CREDIT-03",
+      "denied": "DOC-CREDIT-05"
+    },
+    {
+      "check": "real_H3_document_scope",
+      "role": "research",
+      "allowed": "DOC-CREDIT-03",
+      "denied": "DOC-CREDIT-05"
+    },
+    {
+      "check": "real_H3_document_scope",
+      "role": "analyst",
+      "allowed": "DOC-CREDIT-05",
+      "denied": "DOC-PRIVACY-05"
+    },
+    {
+      "check": "real_H3_document_scope",
+      "role": "admin",
+      "allowed": "DOC-PRIVACY-05",
+      "denied": null
+    },
+    {
+      "check": "gateway_retrieval_after_title_fix",
+      "sources": [
+        "DOC-CREDIT-03",
+        "DOC-CREDIT-02",
+        "DOC-CREDIT-01",
+        "DOC-VENDOR-07",
+        "DOC-ORDER-01"
+      ]
+    }
+  ],
+  "retrieval_rechecked_at": "2026-12-16T17:11:45.866261+00:00"
+}

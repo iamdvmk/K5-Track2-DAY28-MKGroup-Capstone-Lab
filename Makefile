@@ -37,3 +37,11 @@ stop:
 
 clean:            # xoá sạch volume: dùng để thử "máy trống"
 	$(DC) down -v --remove-orphans
+
+.PHONY: verify-cp4 verify-cp4-local
+verify-cp4:
+	@.venv/bin/python scripts/verify-cp4.py
+
+verify-cp4-local:
+	docker build -f services/tools/Dockerfile -t day28-tools:cp4-test .
+	@.venv/bin/python scripts/verify-cp4-local.py

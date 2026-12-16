@@ -1,0 +1,23 @@
+UTC: 2026-12-16T17:12:54.769900+00:00
+Branch: feat/tools-mcp
+Postgres image: pgvector/pgvector:0.8.7-pg16
+Qdrant: qdrant/qdrant:v1.20.3
+MCP: official SDK 1.26.0, image day28-tools:cp4-test (Python 3.12)
+Scope: disposable PG/Qdrant + real MCP HTTP; mocked pipeline/embedding HTTP and A2A worker in unit tests.
+Shared volumes and real provider keys: not used.
+...................................                                      [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/pydantic_settings/sources/utils.py:51
+  /home/lenovo/day28-capstone/.venv/lib/python3.14/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+
+tests/cp4/test_live.py::test_sdk_over_real_http[data]
+tests/cp4/test_live.py::test_sdk_over_real_http[knowledge]
+tests/cp4/test_live.py::test_sdk_over_real_http[actions]
+  /usr/lib/python3.14/contextlib.py:109: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 4 warnings in 18.24s
+
+Exit code: 0
