@@ -1,0 +1,138 @@
+name: vin-day28
+
+x-health: &health
+  interval: 10s
+  timeout: 5s
+  retries: 12
+
+networks:
+  core-net: {}
+  agents-net: {}
+  obs-net: {}
+  models:
+    internal: true        # vllm-embedding không ra Internet
+  sandbox-net:
+    internal: true
+
+volumes:
+  pg-data: {}
+  minio-data: {}
+  qdrant-data: {}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=8", "-c", "max_wal_senders=8"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD}
+      POSTGRES_DB: capstone
+      CDC_PASSWORD: ${CDC_PASSWORD}
+      INGEST_DB_PASSWORD: ${INGEST_DB_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      LITELLM_DB_PASSWORD: ${LITELLM_DB_PASSWORD}
+      LANGFUSE_DB_PASSWORD: ${LANGFUSE_DB_PASSWORD}
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    networks: [core-net]
+    mem_limit: 1g
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "pg_isready -U postgres -d capstone"]
+    restart: unless-stopped
+
+  minio:
+    image: ${MINIO_IMAGE:-scnd/minio-mirror:RELEASE.2025-09-07T16-13-09Z}
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes: [minio-data:/data]
+    networks: [core-net]
+    ports: ["127.0.0.1:28103:9000", "127.0.0.1:28104:9001"]
+    mem_limit: 800m
+    healthcheck:
+      <<: *health
+      test: ["CMD", "mc", "ready", "local"]
+    restart: unless-stopped
+
+  minio-init:                     # chạy 1 lần, tạo bucket, thoát 0
+    image: ${MINIO_IMAGE:-scnd/minio-mirror:RELEASE.2025-09-07T16-13-09Z}
+    depends_on: { minio: { condition: service_healthy } }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        mc alias set lake http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" &&
+        mc mb --ignore-existing lake/lake lake/artifacts lake/langfuse &&
+        mc ls lake
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    networks: [core-net]
+    mem_limit: 128m
+    restart: "no"
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY}
+    volumes: [qdrant-data:/qdrant/storage]
+    networks: [core-net, agents-net, obs-net]
+    ports: ["127.0.0.1:28107:6333"]
+    mem_limit: 1g
+    healthcheck:                  # image không có curl: kiểm cổng TCP bằng bash; script wait-ready kiểm /readyz từ ngoài
+      <<: *health
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+    restart: unless-stopped
+
+  vllm-embedding:
+    image: vllm/vllm-openai-cpu:v0.35.0
+    command:
+      - /models/paraphrase-multilingual-MiniLM-L12-v2
+      - --runner
+      - pooling
+      - --served-model-name
+      - embed
+      - --max-model-len
+      - "512"
+      - --port
+      - "8000"
+    environment:
+      VLLM_CPU_KVCACHE_SPACE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes: ["./models:/models:ro"]
+    networks: [models]
+    cap_add: [SYS_NICE]
+    shm_size: 1g
+    mem_limit: 5g
+    healthcheck:
+      <<: *health
+      retries: 30
+      start_period: 60s
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+    restart: unless-stopped
+
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.111.0
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    env_file: [.llm.env]          # CHỈ LiteLLM đọc key mô hình
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD}@postgres:5432/litellm
+    volumes: ["./infra/litellm/config.yaml:/app/config.yaml:ro"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      vllm-embedding: { condition: service_healthy }
+    networks: [core-net, agents-net, obs-net, models]
+    ports: ["127.0.0.1:28108:4000"]
+    mem_limit: 2g
+    healthcheck:
+      <<: *health
+      retries: 30
+      start_period: 60s
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health/liveliness', timeout=3)"]
+    restart: unless-stopped
