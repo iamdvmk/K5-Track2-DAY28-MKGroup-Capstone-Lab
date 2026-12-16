@@ -1,0 +1,8 @@
+2026-12-16T14:58:31.386561+00:00
+CP2 initial CDC snapshot: 208|2080|312 bronze rows: 2602
+CP2 CDC update available in Bronze after 3.04 s
+CP3 valid change published: gold version 1
+CP3 invalid cap: HTTP 422, quarantined, Gold unchanged
+CP3 source corrected: version 2
+CP3 delete respected, Bronze replay unchanged, lineage START/COMPLETE/FAIL present
+CP3 S3 quarantine sample, committed manifest, metrics and bearer gate verified

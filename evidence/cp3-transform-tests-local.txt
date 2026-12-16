@@ -1,0 +1,8 @@
+test_delete_and_older_source_clock (__main__.DataTransforms.test_delete_and_older_source_clock) ... ok
+test_quarantine_and_recover (__main__.DataTransforms.test_quarantine_and_recover) ... ok
+test_sales_and_gold_replay (__main__.DataTransforms.test_sales_and_gold_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.248s
+
+OK

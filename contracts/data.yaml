@@ -1,0 +1,31 @@
+# A check returns the number of violating rows. SQL runs on pinned Silver views.
+data:
+  - {name: accounts_not_empty, sql: "SELECT CAST(count(*)=0 AS BIGINT) FROM accounts"}
+  - {name: orders_not_empty, sql: "SELECT CAST(count(*)=0 AS BIGINT) FROM orders"}
+  - {name: requests_not_empty, sql: "SELECT CAST(count(*)=0 AS BIGINT) FROM credit_requests"}
+  - {name: accounts_unique, sql: "SELECT count(*)-count(DISTINCT id) FROM accounts"}
+  - {name: orders_unique, sql: "SELECT count(*)-count(DISTINCT id) FROM orders"}
+  - {name: requests_unique, sql: "SELECT count(*)-count(DISTINCT id) FROM credit_requests"}
+  - {name: accounts_id, sql: "SELECT count(*) FROM accounts WHERE id IS NULL OR NOT regexp_full_match(id,'C-[0-9]+')"}
+  - {name: orders_id, sql: "SELECT count(*) FROM orders WHERE id IS NULL OR NOT regexp_full_match(id,'O-[0-9]+')"}
+  - {name: requests_id, sql: "SELECT count(*) FROM credit_requests WHERE id IS NULL OR NOT regexp_full_match(id,'R-[0-9]+')"}
+  - {name: accounts_text, sql: "SELECT count(*) FROM accounts WHERE nullif(trim(display_name),'') IS NULL OR nullif(trim(region),'') IS NULL"}
+  - {name: accounts_status, sql: "SELECT count(*) FROM accounts WHERE status IS NULL OR status NOT IN ('active','paused','pending')"}
+  - {name: accounts_segment, sql: "SELECT count(*) FROM accounts WHERE segment IS NULL OR segment NOT IN ('sme','mid','enterprise')"}
+  - {name: accounts_credit, sql: "SELECT count(*) FROM accounts WHERE credit_vnd IS NULL OR credit_vnd < 0"}
+  - {name: accounts_credit_cap, sql: "SELECT count(*) FROM accounts WHERE credit_vnd > CASE segment WHEN 'sme' THEN 400000000 WHEN 'mid' THEN 2000000000 WHEN 'enterprise' THEN 10000000000 END"}
+  - {name: orders_amount, sql: "SELECT count(*) FROM orders WHERE amount_vnd IS NULL OR amount_vnd < 0"}
+  - {name: orders_status, sql: "SELECT count(*) FROM orders WHERE status IS NULL OR status NOT IN ('draft','confirmed','paid')"}
+  - {name: orders_fk, sql: "SELECT count(*) FROM orders o LEFT JOIN accounts a ON o.account_id=a.id WHERE a.id IS NULL"}
+  - {name: requests_fk, sql: "SELECT count(*) FROM credit_requests r LEFT JOIN accounts a ON r.account_id=a.id WHERE a.id IS NULL"}
+  - {name: requests_amount, sql: "SELECT count(*) FROM credit_requests WHERE requested_vnd IS NULL OR requested_vnd <= 0"}
+  - {name: requests_status, sql: "SELECT count(*) FROM credit_requests WHERE status IS NULL OR status NOT IN ('submitted','approved','rejected')"}
+  - {name: request_keys, sql: "SELECT count(*)-count(DISTINCT nullif(trim(idempotency_key),'')) FROM credit_requests"}
+  - {name: request_reason, sql: "SELECT count(*) FROM credit_requests WHERE nullif(trim(reason),'') IS NULL"}
+docs:
+  - {name: docs_present, sql: "SELECT CAST(count(*)=0 AS BIGINT) FROM documents"}
+  - {name: docs_unique, sql: "SELECT count(*)-count(DISTINCT id) FROM documents"}
+  - {name: docs_id, sql: "SELECT count(*) FROM documents WHERE id IS NULL OR NOT regexp_full_match(id,'DOC-[A-Z]+-[0-9]+')"}
+  - {name: docs_text, sql: "SELECT count(*) FROM documents WHERE nullif(trim(title),'') IS NULL OR nullif(trim(content),'') IS NULL"}
+  - {name: docs_category, sql: "SELECT count(*) FROM documents WHERE category IS NULL OR category NOT IN ('credit','order','data','ops','privacy','agent','vendor')"}
+  - {name: docs_role, sql: "SELECT count(*) FROM documents WHERE min_role IS NULL OR min_role NOT IN ('viewer','analyst','admin')"}

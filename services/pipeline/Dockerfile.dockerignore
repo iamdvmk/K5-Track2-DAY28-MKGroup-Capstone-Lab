@@ -1,0 +1,13 @@
+**
+!services/
+!services/pipeline/
+!services/pipeline/*.py
+!services/pipeline/requirements.txt
+!data/
+!data/generator/
+!data/generator/generate.py
+!libs/
+!libs/common/
+!libs/common/pyproject.toml
+!libs/common/day28_common/
+!libs/common/day28_common/*.py

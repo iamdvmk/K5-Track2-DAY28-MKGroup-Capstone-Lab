@@ -1,0 +1,3 @@
+Long Vietnamese input: all 2 chunks <=128 tokens
+Real LiteLLM embed 384d → Qdrant filtered credit answer; analyst-only doc excluded
+Removed policy removed from collection; replays unchanged
