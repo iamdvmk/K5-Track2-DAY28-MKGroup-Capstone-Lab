@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-16T17:05:37.724676+00:00",
+  "provider_model": "gemini/gemini-3.8-flash",
+  "endpoint": "LiteLLM /v1/chat/completions",
+  "alias": "llm",
+  "http_status": 200,
+  "answer": "OK",
+  "usage": {
+    "completion_tokens": 99,
+    "prompt_tokens": 7,
+    "total_tokens": 106,
+    "completion_tokens_details": {
+      "reasoning_tokens": 99,
+      "text_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "text_tokens": 7
+    }
+  }
+}

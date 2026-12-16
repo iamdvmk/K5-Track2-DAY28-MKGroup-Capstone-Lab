@@ -1,1 +1,71 @@
-services: {}
+x-tool: &tool
+  build:
+    context: .
+    dockerfile: services/tools/Dockerfile
+  profiles: [agents]
+  restart: unless-stopped
+  mem_limit: 384m
+  read_only: true
+  tmpfs: ["/tmp:size=32m,noexec,nosuid"]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+    interval: 10s
+    timeout: 5s
+    retries: 12
+  environment: &tool-env
+    JWT_SECRET: ${JWT_SECRET}
+    PYTHONDONTWRITEBYTECODE: "1"
+
+services:
+  mcp-data:
+    <<: *tool
+    environment:
+      <<: *tool-env
+      MCP_KIND: data
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      PIPELINE_URL: http://pipeline:8000
+      PIPELINE_TOKEN: ${PIPELINE_TOKEN}
+    networks: [core-net, agents-net, obs-net]
+    ports: ["127.0.0.1:28112:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  mcp-knowledge:
+    <<: *tool
+    environment:
+      <<: *tool-env
+      MCP_KIND: knowledge
+      LITELLM_BASE_URL: http://litellm:4000
+      MCP_LLM_KEY: ${MCP_LLM_KEY}
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      TOKENIZER_PATH: /models/paraphrase-multilingual-MiniLM-L12-v2/tokenizer.json
+    volumes: ["./models:/models:ro"]
+    networks: [agents-net, obs-net]
+    ports: ["127.0.0.1:28113:8000"]
+
+  mcp-actions:
+    <<: *tool
+    environment:
+      <<: *tool-env
+      MCP_KIND: actions
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    networks: [core-net, agents-net, obs-net]
+    ports: ["127.0.0.1:28114:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  research-agent:
+    <<: *tool
+    command: [uvicorn, research:app, --host, "0.0.0.0", --port, "8000", --no-access-log]
+    environment:
+      <<: *tool-env
+      A2A_TOKEN: ${A2A_TOKEN}
+      MCP_KNOWLEDGE_URL: http://mcp-knowledge:8000/mcp
+      RESEARCH_AGENT_URL: http://research-agent:8000
+      LITELLM_BASE_URL: http://litellm:4000
+      RESEARCH_LLM_KEY: ${RESEARCH_LLM_KEY}
+    networks: [agents-net, obs-net]
+    ports: ["127.0.0.1:28111:8000"]
