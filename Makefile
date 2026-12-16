@@ -1,3 +1,4 @@
+.PHONY: help env models up status verify verify-cp1 test stop clean
 SHELL := /bin/bash
 DC := docker compose
 .DEFAULT_GOAL := help
