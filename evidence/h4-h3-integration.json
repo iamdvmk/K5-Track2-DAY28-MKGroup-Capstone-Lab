@@ -1,0 +1,70 @@
+{
+  "verified_at_utc": "2026-12-16T17:19:19.250516+00:00",
+  "documents": 43,
+  "chunks": 43,
+  "max_chunk_tokens": 92,
+  "vector_dimensions": 384,
+  "roles": {
+    "viewer": {
+      "visible_docs": 33,
+      "credit_doc_ids": [
+        "DOC-CREDIT-02",
+        "DOC-CREDIT-01",
+        "DOC-CREDIT-04",
+        "DOC-CREDIT-06"
+      ],
+      "lookup_analyst_doc": false,
+      "lookup_admin_doc": false
+    },
+    "research": {
+      "visible_docs": 33,
+      "credit_doc_ids": [
+        "DOC-CREDIT-02",
+        "DOC-CREDIT-01",
+        "DOC-CREDIT-04",
+        "DOC-CREDIT-06"
+      ],
+      "lookup_analyst_doc": false,
+      "lookup_admin_doc": false
+    },
+    "analyst": {
+      "visible_docs": 41,
+      "credit_doc_ids": [
+        "DOC-CREDIT-02",
+        "DOC-CREDIT-01",
+        "DOC-CREDIT-05",
+        "DOC-CREDIT-04"
+      ],
+      "lookup_analyst_doc": true,
+      "lookup_admin_doc": false
+    },
+    "admin": {
+      "visible_docs": 43,
+      "credit_doc_ids": [
+        "DOC-CREDIT-02",
+        "DOC-CREDIT-01",
+        "DOC-CREDIT-05",
+        "DOC-CREDIT-04"
+      ],
+      "lookup_analyst_doc": true,
+      "lookup_admin_doc": true
+    }
+  },
+  "data_api": {
+    "unauthenticated_status": 401,
+    "gold_version": 6,
+    "gold_accounts": 208,
+    "sample_fact": "C-1001",
+    "health_and_metrics": "pass",
+    "document_lineage": "pass"
+  },
+  "scope": "Airflow, Data API, LiteLLM and Qdrant only; not MCP/agent end-to-end",
+  "airflow": {
+    "dag": "day28_policy_to_qdrant",
+    "stages_succeeded": 4,
+    "contracts_passed": 6,
+    "initial_qdrant_write": 43,
+    "replay_changed": false,
+    "replay_qdrant_points": 43
+  }
+}
