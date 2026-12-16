@@ -1,0 +1,102 @@
+
+=== Thời điểm / commit / máy ===
+2026-12-16T20:46:11+07:00
+59e62ae
+Linux 6.18.40.1-microsoft-standard-WSL2 x86_64
+Docker 29.9.3 · CPUs 6 · RAM 12546019328
+
+=== Container và cổng (phải bind 127.0.0.1) ===
+NAME                         STATE     STATUS                     PORTS
+vin-day28-litellm-1          running   Up 28 seconds (healthy)    127.0.0.1:28108->4000/tcp
+vin-day28-minio-1            running   Up 9 minutes (healthy)     127.0.0.1:28103->9000/tcp, 127.0.0.1:28104->9001/tcp
+vin-day28-minio-init-1       exited    Exited (0) 4 minutes ago   
+vin-day28-postgres-1         running   Up 9 minutes (healthy)     5432/tcp
+vin-day28-qdrant-1           running   Up 9 minutes (healthy)     127.0.0.1:28107->6333/tcp
+vin-day28-vllm-embedding-1   running   Up 5 minutes (healthy)     
+  [OK] mọi cổng bind 127.0.0.1
+
+=== mem_limit ===
+/vin-day28-litellm-1 2147483648
+/vin-day28-minio-1 838860800
+/vin-day28-postgres-1 1073741824
+/vin-day28-qdrant-1 1073741824
+/vin-day28-vllm-embedding-1 5368709120
+  [OK] mọi container có mem_limit
+
+=== Postgres: pg_isready, \dx, wal_level, DB, role ===
+/var/run/postgresql:5432 - accepting connections
+  [OK] pg_isready
+                             List of installed extensions
+  Name   | Version |   Schema   |                     Description                      
+---------+---------+------------+------------------------------------------------------
+ plpgsql | 1.0     | pg_catalog | PL/pgSQL procedural language
+ vector  | 1.0.0   | public     | vector data type and ivfflat and hnsw access methods
+(2 rows)
+
+  [OK] có extension vector
+  [OK] wal_level=logical
+agent
+airflow
+capstone
+langfuse
+litellm
+agent_app|f
+agent_state|f
+airflow|f
+cdc|t
+ingest|f
+langfuse|f
+litellm|f
+
+=== MinIO: 3 bucket ===
+[2026-12-16 13:36:35 UTC]     0B artifacts/
+[2026-12-16 13:36:35 UTC]     0B lake/
+[2026-12-16 13:36:35 UTC]     0B langfuse/
+  [OK] đủ 3 bucket
+
+=== Qdrant: thiếu api-key -> 401, có key -> 200 ===
+không key: 401
+có key: 200
+  [OK] Qdrant từ chối khi thiếu key
+
+=== LiteLLM: liveliness, key sai -> 401 ===
+"I'm alive!"
+key sai: 401
+  [OK] key sai bị 401
+
+=== LiteLLM: virtual key (alias, budget) ===
+{"key_alias":"agent-api","max_budget":1.0,"models":["llm","embed"]}
+{"key_alias":"research-agent","max_budget":0.5,"models":["llm","embed"]}
+{"key_alias":"pipeline","max_budget":0.1,"models":["embed"]}
+{"key_alias":"mcp-knowledge","max_budget":0.1,"models":["embed"]}
+
+=== LiteLLM: chat qua alias llm (key agent-api) ===
+{"model":"llm","answer":"Thủ đô Việt Nam là Hà Nội.","usage":{"completion_tokens":9,"prompt_tokens":26,"total_tokens":35,"completion_tokens_details":{"accepted_prediction_tokens":0,"audio_tokens":0,"reasoning_tokens":0,"rejected_prediction_tokens":0},"prompt_tokens_details":{"audio_tokens":0,"cached_tokens":0}}}
+  [OK] chat trả lời được
+
+=== LiteLLM: embeddings qua alias embed -> 384 chiều ===
+số chiều: 384
+  [OK] embed 384 chiều
+
+=== LiteLLM: spend được ghi (chờ ~70 s vì ghi theo lô) ===
+{"key_alias":"agent-api","spend":0.000009299999999999999,"max_budget":1.0}
+[{"model":"","calls":2,"spend":0},{"model":"hosted_vllm/embed","calls":2,"spend":0},{"model":"openai/gpt-4o-mini","calls":2,"spend":9.299999999999999e-06}]
+
+=== LiteLLM: /metrics/ có chuỗi litellm_* ===
+số dòng litellm_*: 263
+litellm_accounting_pending 0.0
+litellm_accounting_parked 0.0
+litellm_accounting_oldest_pending_seconds 0.0
+litellm_accounting_batch_seconds_bucket{le="0.005"} 0.0
+litellm_accounting_batch_seconds_bucket{le="0.01"} 0.0
+curl: Failed writing body
+  [OK] có metrics litellm_*
+
+=== vllm-embedding không lộ ra host ===
+  [OK] vllm-embedding không publish cổng
+
+=== Log không chứa khóa ===
+  [OK] log không chứa LLM_API_KEY
+
+=== KẾT QUẢ ===
+CP1 ĐẠT

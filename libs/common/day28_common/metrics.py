@@ -1,0 +1,10 @@
+AGENT_CHATS_TOTAL = "day28_agent_chats_total"              # labels: outcome
+AGENT_CHAT_SECONDS = "day28_agent_chat_seconds"            # histogram
+AGENT_TOOL_DENIED_TOTAL = "day28_agent_tool_denied_total"  # labels: tool, role
+PIPELINE_STEPS_TOTAL = "day28_pipeline_steps_total"        # labels: step, outcome
+PIPELINE_GOLD_VERSION = "day28_pipeline_gold_version"
+PIPELINE_PUBLISHED_SECONDS = "day28_pipeline_published_seconds"
+PIPELINE_CDC_DELAY_SECONDS = "day28_pipeline_cdc_delay_seconds"
+SANDBOX_RUNS_TOTAL = "day28_sandbox_runs_total"            # labels: outcome
+A2A_TASKS_TOTAL = "day28_a2a_tasks_total"                  # labels: outcome
+MCP_TOOL_CALLS_TOTAL = "day28_mcp_tool_calls_total"        # labels: server, tool, outcome (nhóm thêm)
