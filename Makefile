@@ -1,4 +1,4 @@
-.PHONY: help env models up status verify verify-cp1 verify-sandbox test stop clean
+.PHONY: help env models up status verify verify-cp1 verify-sandbox test stop clean verify-langfuse
 SHELL := /bin/bash
 DC := docker compose
 .DEFAULT_GOAL := help
@@ -27,7 +27,7 @@ verify-cp1:
 verify-sandbox:
 	@bash scripts/verify-sandbox.sh
 
-verify: verify-cp1 verify-sandbox     # CP2..CP6 thêm dần: verify-cp2 (Phát), verify-cp4 (Thành)...
+verify: verify-cp1 verify-sandbox verify-langfuse     # CP2..CP6 thêm dần: verify-cp2 (Phát), verify-cp4 (Thành)...
 
 test:
 	@echo "CP7: tests/acceptance (chưa có)"; exit 1
@@ -52,3 +52,6 @@ verify-cp5:
 
 verify-cp5-local:
 	@.venv/bin/python scripts/verify-cp5-local.py
+
+verify-langfuse:
+	@bash scripts/verify-langfuse.sh

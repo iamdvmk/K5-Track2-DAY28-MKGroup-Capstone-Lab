@@ -30,6 +30,15 @@ put RESEARCH_LLM_KEY   "sk-research-$(rnd)"
 put PIPELINE_LLM_KEY   "sk-pipeline-$(rnd)"
 put MCP_LLM_KEY        "sk-mcp-$(rnd)"
 
+# --- Observability (Langfuse, ClickHouse, Redis) ---
+for v in CLICKHOUSE_PASSWORD REDIS_AUTH LANGFUSE_SALT NEXTAUTH_SECRET LANGFUSE_ADMIN_PASSWORD; do
+  put "$v" "$(rnd)"
+done
+put LANGFUSE_ENCRYPTION_KEY "$(openssl rand -hex 32)"   # đúng 64 ký tự hex
+put LANGFUSE_PUBLIC_KEY "pk-lf-$(rnd)"
+put LANGFUSE_SECRET_KEY "sk-lf-$(rnd)"
+put LANGFUSE_ADMIN_EMAIL admin@day28.local
+
 chmod 600 .env
 [ -f .llm.env ] && chmod 600 .llm.env || echo "CẢNH BÁO: chưa có .llm.env (LLM_API_KEY, LLM_MODEL)"
 echo ".env sẵn sàng"

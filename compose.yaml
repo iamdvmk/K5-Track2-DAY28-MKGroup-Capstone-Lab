@@ -122,6 +122,9 @@ services:
     env_file: [.llm.env]          # CHỈ LiteLLM đọc key mô hình
     environment:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LANGFUSE_HOST: http://langfuse-web:3000
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY}
       DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD}@postgres:5432/litellm
     volumes: ["./infra/litellm:/app/conf:ro"]
     depends_on:
