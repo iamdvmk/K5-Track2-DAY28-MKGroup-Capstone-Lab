@@ -39,6 +39,8 @@ put LANGFUSE_PUBLIC_KEY "pk-lf-$(rnd)"
 put LANGFUSE_SECRET_KEY "sk-lf-$(rnd)"
 put LANGFUSE_ADMIN_EMAIL admin@day28.local
 
+put GRAFANA_ADMIN_PASSWORD "$(rnd)"
+
 chmod 600 .env
 [ -f .llm.env ] && chmod 600 .llm.env || echo "CẢNH BÁO: chưa có .llm.env (LLM_API_KEY, LLM_MODEL)"
 echo ".env sẵn sàng"

@@ -1,0 +1,78 @@
+
+=== Thời điểm / commit ===
+2026-12-17T21:09:08+07:00
+ce58cf4
+NAME                     STATUS                    PORTS
+vin-day28-grafana-1      Up 9 seconds (healthy)    127.0.0.1:28105->3000/tcp
+vin-day28-prometheus-1   Up 15 seconds (healthy)   127.0.0.1:28106->9090/tcp
+
+=== Tạo chút lưu lượng để panel có dữ liệu ===
+  verify-cp4 (gọi MCP, viewer bị từ chối, embed): xong
+{"kernel":"6.18.40.1-microsoft-standard-WSL2","runtime":"runc","image":"python:3.12-slim"}
+{"status":"done","tool_calls":["run_python"]}
+  chờ 35 s để Prometheus scrape...
+
+=== Target (cần 10/10 up) ===
+  agent-api	up	
+  litellm	up	
+  mcp-actions	up	
+  mcp-data	up	
+  mcp-knowledge	up	
+  pipeline	up	
+  prometheus	up	
+  qdrant	up	
+  research-agent	up	
+  sandbox-runner	up	
+  up: 10/10
+  [OK] Prometheus 10/10 target up
+
+=== Rule SLO đã nạp ===
+  day28-recording	recording	day28:agent_chats:increase1h	ok
+  day28-recording	recording	day28:agent_chats:increase5m	ok
+  day28-recording	recording	day28:agent_availability:ratio1h	ok
+  day28-recording	recording	day28:agent_latency_seconds:p95_5m	ok
+  day28-recording	recording	day28:pipeline_bronze_heartbeat_age_seconds	ok
+  day28-slo	alerting	AgentAvailabilityLow	ok
+  day28-slo	alerting	AgentLatencyP95High	ok
+  day28-slo	alerting	PipelineStalled	ok
+  day28-slo	alerting	PipelineErrors	ok
+  day28-slo	alerting	ScrapeDown	ok
+  [OK] đủ 5 alert SLO
+  [OK] mọi rule health=ok
+
+=== Alert khi hệ nhàn rỗi (không được có alert SLO firing sai) ===
+[]
+  [OK] không có alert SLO firing khi nhàn rỗi
+  (PipelineErrors có thể firing ≤10 phút sau khởi động nếu DAG tài liệu chạy trước khi key LiteLLM được đăng ký: đó là lỗi thật, không phải báo sai)
+
+=== Panel Grafana có dữ liệu (cần ≥ 12) ===
+  có   Target up (số target đang up / tổng)  (1 chuỗi)
+  có   Trạng thái scrape theo job  (10 chuỗi)
+  có   Alert đang firing  (1 chuỗi)
+  có   Phiên bản Gold đã publish  (1 chuỗi)
+  có   Nhịp bronze (giây kể từ lần chạy ok)  (1 chuỗi)
+  có   Độ tươi Gold (giây kể từ lần publish, chỉ hiển thị)  (1 chuỗi)
+  có   CDC delay tại lần publish  (1 chuỗi)
+  có   Bước pipeline theo kết quả (1h)  (10 chuỗi)
+  có   Agent chat theo kết quả (1h)  (2 chuỗi)
+  có   Availability agent 1h (SLO 99%)  (1 chuỗi)
+  có   p95 độ trễ: agent vs LiteLLM  (2 chuỗi)
+  có   Chi phí LLM (USD, 24h)  (1 chuỗi)
+  có   Token vào / ra (5m)  (2 chuỗi)
+  có   Gọi tool MCP theo tên (1h)  (6 chuỗi)
+  có   Tool bị từ chối theo vai trò (1h)  (2 chuỗi)
+  có   Sandbox theo kết quả (1h)  (1 chuỗi)
+  TRỐNG  A2A research task theo kết quả (1h)  (0 chuỗi)
+  có   Qdrant: số collection / point  (2 chuỗi)
+  panel có dữ liệu: 17/18
+  [OK] Grafana: 17 panel có dữ liệu
+
+=== Grafana: health, datasource, dashboard provisioning ===
+{"database":"ok","version":"12.1.1","commit":"df5de8219b41d1e639e003bf5f3a85913761d167"}
+[{"name":"Prometheus","type":"prometheus","url":"http://prometheus:9090"}]
+  [OK] dashboard day28-overview nạp qua file, 18 panel
+  không đăng nhập: 401
+  [OK] Grafana yêu cầu đăng nhập
+
+=== KẾT QUẢ ===
+OBSERVABILITY ĐẠT
