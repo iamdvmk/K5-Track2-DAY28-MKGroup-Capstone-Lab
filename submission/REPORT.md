@@ -130,7 +130,7 @@ Nguồn: `evidence/cp6-observability.txt`, `evidence/cp6-alert-chaos.txt`, `evid
 
 ## 8. Chi phí LLM
 
-Lần chạy cuối từ máy trống (3 lần `make test` + các lệnh verify): **0,021 USD** cho 82 lượt gọi `gpt-4o-mini` (spend của virtual key `agent-api` theo LiteLLM, `evidence/cp1-core.txt`), tức khoảng **0,007 USD mỗi lần `make test`**. Toàn bộ quá trình làm bài (gồm thử nghiệm của các thành viên): [ĐIỀN: tổng USD từ trang Usage của nhà cung cấp]. Mỗi virtual key có `max_budget` (agent 1,0 · research 0,5 · pipeline/mcp 0,1 USD); embedding chạy cục bộ, chi phí 0.
+Lần chạy cuối từ máy trống (3 lần `make test` + các lệnh verify): **0,021 USD** cho 82 lượt gọi `gpt-4o-mini` (spend của virtual key `agent-api` theo LiteLLM, `evidence/cp1-core.txt`), tức khoảng **0,007 USD mỗi lần `make test`**. Toàn bộ quá trình làm bài (gồm thử nghiệm của các thành viên): khoảng **0,06 USD** (số dư OpenAI giảm từ 0,77 xuống 0,71 USD, gồm mọi lần ghép thử, sửa lỗi và chạy test trên máy chạy cuối; chưa tính thử nghiệm riêng của Thành bằng Gemini). Mỗi virtual key có `max_budget` (agent 1,0 · research 0,5 · pipeline/mcp 0,1 USD); embedding chạy cục bộ, chi phí 0.
 
 ## 9. Lỗi thật đã gặp và cách sửa
 
