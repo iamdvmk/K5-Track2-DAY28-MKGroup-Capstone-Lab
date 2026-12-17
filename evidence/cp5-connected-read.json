@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-17T14:01:01.323652+00:00",
+  "utc": "2026-12-17T15:14:32.275435+00:00",
   "case": "read",
   "provider_model": "openai/gpt-4o-mini",
   "checks": [
@@ -12,7 +12,7 @@
       "question": "Hạn mức tín dụng hiện tại của C-1001 là bao nhiêu?",
       "role": "analyst",
       "response": {
-        "thread_id": "d84fc4ef58834975be84698d0fa5a038",
+        "thread_id": "c825097188d34ec1b84a46e5a0b7c68e",
         "status": "done",
         "answer": "Hạn mức tín dụng hiện tại của C-1001 (Công ty TNHH Việt Thành 001) là 115.000.000 VND.",
         "tool_calls": [
@@ -26,9 +26,9 @@
       "question": "Doanh thu xác nhận của C-1001 và dữ liệu lấy từ phiên bản nào? Nêu runId COMPLETE mới nhất của gold và publish, phân biệt với pipeline tài liệu.",
       "role": "analyst",
       "response": {
-        "thread_id": "ba37e88e91c54915830148369a151df8",
+        "thread_id": "8d134218ada64b71b5bba0a6f7483110",
         "status": "done",
-        "answer": "Doanh thu xác nhận của khách hàng C-1001 là 3,657,000,000 VND với 6 đơn hàng đã xác nhận. Dữ liệu này được lấy từ phiên bản gold 0.\n\nThông tin runId mới nhất của các job là:\n- Gold: runId **9ef9541c-8931-53a1-bb62-386111a95bab** (COMPLETE)\n- Publish: runId **45f61fc3-acca-5f3d-8de6-12b4ddde9d68** (COMPLETE)\n\nCác job tài liệu không được gọi là nguồn hoặc bước công bố doanh thu.",
+        "answer": "Doanh thu xác nhận của khách hàng C-1001 là 3,657,000,000 VND, lấy từ phiên bản Gold số 3.\n\nRunId COMPLETE mới nhất của Gold là **a84c09f5-b18a-526a-8606-e0dc2279723b** và của Publish là **e19c27a1-75f8-5c0d-9255-2e7b122a15cc**. \n\nCác runId này thuộc về các job trong pipeline, không phải tài liệu.",
         "tool_calls": [
           "query_gold",
           "get_lineage"

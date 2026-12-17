@@ -1,8 +1,8 @@
 === sandbox-runner tự kiểm ===
-2026-12-16T21:02:21+07:00
-99bca84
-NAME                         STATUS                   PORTS
-vin-day28-sandbox-runner-1   Up 9 seconds (healthy)   8000/tcp
+2026-12-17T22:13:06+07:00
+43f577e
+NAME                         STATUS                    PORTS
+vin-day28-sandbox-runner-1   Up 12 minutes (healthy)   8000/tcp
 
 --- xác thực ---
   [OK] thiếu token -> 401
@@ -16,7 +16,7 @@ vin-day28-sandbox-runner-1   Up 9 seconds (healthy)   8000/tcp
 --- tính toán (case 8) ---
   [OK] tổng 1..100 = 5050, số nguyên tố < 50 = 15  -> 5050 15
   [OK] có runtime  -> runc
-    kết quả mẫu: {"exit_code": 0, "timed_out": false, "oom_killed": false, "runtime": "runc", "seconds": 0.483}
+    kết quả mẫu: {"exit_code": 0, "timed_out": false, "oom_killed": false, "runtime": "runc", "seconds": 0.329}
 
 --- cô lập ---
   [OK] gọi mạng thất bại  ->   File "/usr/local/lib/python3
@@ -29,15 +29,15 @@ vin-day28-sandbox-runner-1   Up 9 seconds (healthy)   8000/tcp
   [OK] no-new-privileges  -> 1
 
 --- giới hạn tài nguyên ---
-  [OK] vòng lặp vô hạn -> timeout, exit 137  -> 10.59 s
+  [OK] vòng lặp vô hạn -> timeout, exit 137  -> 10.375 s
   [OK] cấp phát 512 MiB -> bị chặn (OOM hoặc MemoryError)  -> oom_killed=True
   [OK] fork hàng loạt bị chặn bởi pids_limit  -> chặn fork sau 63 tiến trình, errno 11
 
 --- probe & metrics ---
   [OK] GET /probe  -> {"kernel": "6.18.40.1-microsoft-standard-WSL2", "runtime": "runc", "image": "python:3.12-slim"}
   [OK] metrics day28_sandbox_runs_total
-    day28_sandbox_runs_total{outcome="ok"} 6.0
-    day28_sandbox_runs_total{outcome="error"} 5.0
+    day28_sandbox_runs_total{outcome="ok"} 9.0
+    day28_sandbox_runs_total{outcome="error"} 8.0
     day28_sandbox_runs_total{outcome="timeout"} 1.0
 
 KẾT QUẢ SANDBOX: ĐẠT

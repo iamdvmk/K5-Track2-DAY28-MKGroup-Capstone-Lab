@@ -1,25 +1,60 @@
 
 === Thời điểm / commit / máy ===
-2026-12-16T20:46:11+07:00
-59e62ae
+2026-12-17T22:11:44+07:00
+43f577e
 Linux 6.18.40.1-microsoft-standard-WSL2 x86_64
 Docker 29.9.3 · CPUs 6 · RAM 12546019328
 
 === Container và cổng (phải bind 127.0.0.1) ===
-NAME                         STATE     STATUS                     PORTS
-vin-day28-litellm-1          running   Up 28 seconds (healthy)    127.0.0.1:28108->4000/tcp
-vin-day28-minio-1            running   Up 9 minutes (healthy)     127.0.0.1:28103->9000/tcp, 127.0.0.1:28104->9001/tcp
-vin-day28-minio-init-1       exited    Exited (0) 4 minutes ago   
-vin-day28-postgres-1         running   Up 9 minutes (healthy)     5432/tcp
-vin-day28-qdrant-1           running   Up 9 minutes (healthy)     127.0.0.1:28107->6333/tcp
-vin-day28-vllm-embedding-1   running   Up 5 minutes (healthy)     
+NAME                            STATE     STATUS                      PORTS
+vin-day28-agent-api-1           running   Up 4 minutes (healthy)      127.0.0.1:28101->8000/tcp
+vin-day28-airflow-scheduler-1   running   Up 9 minutes (healthy)      8080/tcp
+vin-day28-airflow-webserver-1   running   Up 10 minutes (healthy)     127.0.0.1:28102->8080/tcp
+vin-day28-clickhouse-1          running   Up 11 minutes (healthy)     8123/tcp, 9000/tcp, 9009/tcp
+vin-day28-connect-1             running   Up 11 minutes (healthy)     127.0.0.1:28115->8083/tcp
+vin-day28-grafana-1             running   Up 11 minutes (healthy)     127.0.0.1:28105->3000/tcp
+vin-day28-kafka-1               running   Up 11 minutes (healthy)     9092/tcp
+vin-day28-langfuse-web-1        running   Up 11 minutes (healthy)     127.0.0.1:28109->3000/tcp
+vin-day28-langfuse-worker-1     running   Up 11 minutes (healthy)     3030/tcp
+vin-day28-litellm-1             running   Up 8 minutes (healthy)      127.0.0.1:28108->4000/tcp
+vin-day28-mcp-actions-1         running   Up 11 minutes (healthy)     127.0.0.1:28114->8000/tcp
+vin-day28-mcp-data-1            running   Up 11 minutes (healthy)     127.0.0.1:28112->8000/tcp
+vin-day28-mcp-knowledge-1       running   Up 11 minutes (healthy)     127.0.0.1:28113->8000/tcp
+vin-day28-minio-1               running   Up 11 minutes (healthy)     127.0.0.1:28103->9000/tcp, 127.0.0.1:28104->9001/tcp
+vin-day28-minio-init-1          exited    Exited (0) 11 minutes ago   
+vin-day28-pipeline-1            running   Up 10 minutes (healthy)     127.0.0.1:28116->8000/tcp
+vin-day28-postgres-1            running   Up 11 minutes (healthy)     5432/tcp
+vin-day28-prometheus-1          running   Up 11 minutes (healthy)     127.0.0.1:28106->9090/tcp
+vin-day28-qdrant-1              running   Up 11 minutes (healthy)     127.0.0.1:28107->6333/tcp
+vin-day28-redis-1               running   Up 11 minutes (healthy)     6379/tcp
+vin-day28-register-cdc-1        exited    Exited (0) 10 minutes ago   
+vin-day28-research-agent-1      running   Up 11 minutes (healthy)     127.0.0.1:28111->8000/tcp
+vin-day28-sandbox-runner-1      running   Up 11 minutes (healthy)     8000/tcp
+vin-day28-vllm-embedding-1      running   Up 11 minutes (healthy)     
   [OK] mọi cổng bind 127.0.0.1
 
 === mem_limit ===
+/vin-day28-agent-api-1 805306368
+/vin-day28-airflow-scheduler-1 1572864000
+/vin-day28-airflow-webserver-1 1572864000
+/vin-day28-clickhouse-1 1610612736
+/vin-day28-connect-1 1363148800
+/vin-day28-grafana-1 536870912
+/vin-day28-kafka-1 1258291200
+/vin-day28-langfuse-web-1 1879048192
+/vin-day28-langfuse-worker-1 1073741824
 /vin-day28-litellm-1 2147483648
+/vin-day28-mcp-actions-1 402653184
+/vin-day28-mcp-data-1 402653184
+/vin-day28-mcp-knowledge-1 402653184
 /vin-day28-minio-1 838860800
+/vin-day28-pipeline-1 2147483648
 /vin-day28-postgres-1 1073741824
+/vin-day28-prometheus-1 536870912
 /vin-day28-qdrant-1 1073741824
+/vin-day28-redis-1 268435456
+/vin-day28-research-agent-1 402653184
+/vin-day28-sandbox-runner-1 402653184
 /vin-day28-vllm-embedding-1 5368709120
   [OK] mọi container có mem_limit
 
@@ -49,9 +84,9 @@ langfuse|f
 litellm|f
 
 === MinIO: 3 bucket ===
-[2026-12-16 13:36:35 UTC]     0B artifacts/
-[2026-12-16 13:36:35 UTC]     0B lake/
-[2026-12-16 13:36:35 UTC]     0B langfuse/
+[2026-12-17 15:00:31 UTC]     0B artifacts/
+[2026-12-17 15:00:31 UTC]     0B lake/
+[2026-12-17 15:00:31 UTC]     0B langfuse/
   [OK] đủ 3 bucket
 
 === Qdrant: thiếu api-key -> 401, có key -> 200 ===
@@ -79,17 +114,17 @@ số chiều: 384
   [OK] embed 384 chiều
 
 === LiteLLM: spend được ghi (chờ ~70 s vì ghi theo lô) ===
-{"key_alias":"agent-api","spend":0.000009299999999999999,"max_budget":1.0}
-[{"model":"","calls":2,"spend":0},{"model":"hosted_vllm/embed","calls":2,"spend":0},{"model":"openai/gpt-4o-mini","calls":2,"spend":9.299999999999999e-06}]
+{"key_alias":"agent-api","spend":0.0203322,"max_budget":1.0}
+[{"model":"","calls":1,"spend":0.0},{"model":"MCP: list_tools","calls":123,"spend":0},{"model":"MCP: mcp_actions-create_credit_request","calls":3,"spend":0},{"model":"MCP: mcp_data-get_lineage","calls":3,"spend":0},{"model":"MCP: mcp_data-query_gold","calls":9,"spend":0},{"model":"MCP: mcp_data-read_crm","calls":24,"spend":0},{"model":"MCP: mcp_data-read_erp","calls":3,"spend":0},{"model":"MCP: mcp_knowledge-get_document","calls":3,"spend":0},{"model":"MCP: mcp_knowledge-search_documents","calls":9,"spend":0},{"model":"hosted_vllm/embed","calls":16,"spend":0},{"model":"openai/gpt-4o-mini","calls":82,"spend":0.02089214999999999}]
 
 === LiteLLM: /metrics/ có chuỗi litellm_* ===
-số dòng litellm_*: 263
+số dòng litellm_*: 796
 litellm_accounting_pending 0.0
 litellm_accounting_parked 0.0
 litellm_accounting_oldest_pending_seconds 0.0
 litellm_accounting_batch_seconds_bucket{le="0.005"} 0.0
 litellm_accounting_batch_seconds_bucket{le="0.01"} 0.0
-curl: Failed writing body
+curl: (23) Failure writing output to destination, passed 16384 returned 0
   [OK] có metrics litellm_*
 
 === vllm-embedding không lộ ra host ===
