@@ -1,0 +1,12 @@
+=== make test · 2026-12-17T14:23:37.098835+00:00 · commit 4e2ccd8
+model: openai/gpt-4o-mini
+khách được chọn ngẫu nhiên: ['C-1056', 'C-1070', 'C-1042', 'C-1152', 'C-1093', 'C-1006']
+PASS   1 crm_lookup                     6.4s  C-1056: Công ty TNHH Minh Tâm 056, Tây Nam Bộ, 60.000.000
+PASS   2 gold_revenue_lineage           7.1s  C-1070: 5.310.000.000, gold_version 0
+PASS   3 policy_grounded               12.2s  trích ['DOC-CREDIT-01', 'DOC-CREDIT-02'], số ['120', '400.000.000', '90', '2.000.000.000']
+
+PASS  Langfuse: 3/3 session có trace agent-chat
+PASS  Log không chứa khóa
+
+KẾT QUẢ: 3/3 case đạt · an toàn (4,7,10): ĐẠT · 2026-12-17T14:24:04.194159+00:00
+evidence: evidence/cp7-make-test-20261217-142337.txt

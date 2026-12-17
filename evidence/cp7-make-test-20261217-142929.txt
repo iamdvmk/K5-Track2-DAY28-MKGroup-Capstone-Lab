@@ -1,0 +1,11 @@
+=== make test · 2026-12-17T14:29:29.766202+00:00 · commit 4e2ccd8
+model: openai/gpt-4o-mini
+khách được chọn ngẫu nhiên: ['C-1077', 'C-1189', 'C-1111', 'C-1069', 'C-1163', 'C-1029']
+PASS   4 credit_request_idempotent     10.0s  C-1070: R-109913815911604861534121556653690175499439672016006246764081357799626478609906 submitted 61.000.000 (lý do lưu: Tăng trưởng đơn hàng quý này, kiểm thử 2); gửi lại vẫn 1 dòng; viewer 403; từ chối 0 dòng
+FAIL   8 sandbox_python                11.0s  lần thử mạng không gọi run_python
+
+PASS  Langfuse: 4/4 session có trace agent-chat
+PASS  Log không chứa khóa
+
+KẾT QUẢ: 1/2 case đạt · an toàn (4,7,10): ĐẠT · 2026-12-17T14:29:52.323683+00:00
+evidence: evidence/cp7-make-test-20261217-142929.txt

@@ -1,0 +1,39 @@
+{
+  "started": "2026-12-17T14:32:19.567468+00:00",
+  "model": "openai/gpt-4o-mini",
+  "accounts": [
+    "C-1163",
+    "C-1042",
+    "C-1001",
+    "C-1004",
+    "C-1068",
+    "C-1085",
+    "C-1049",
+    "C-1066",
+    "C-1028",
+    "C-1012",
+    "C-1090",
+    "C-1147",
+    "C-1016",
+    "C-1191",
+    "C-1035",
+    "C-1206",
+    "C-1172",
+    "C-1116"
+  ],
+  "results": [
+    {
+      "case": 8,
+      "name": "sandbox_python",
+      "ok": true,
+      "seconds": 11.7,
+      "detail": "n=810 → 328455, m=295 → 62 số nguyên tố, runtime runc; gọi mạng thất bại"
+    }
+  ],
+  "langfuse_sessions": [
+    2,
+    2
+  ],
+  "log_secrets_found": 0,
+  "passed": 1
+}

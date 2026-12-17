@@ -1,0 +1,46 @@
+{
+  "started": "2026-12-17T14:28:20.196537+00:00",
+  "model": "openai/gpt-4o-mini",
+  "accounts": [
+    "C-1112",
+    "C-1054",
+    "C-1075",
+    "C-1006",
+    "C-1166",
+    "C-1127",
+    "C-1028",
+    "C-1056",
+    "C-1032",
+    "C-1048",
+    "C-1085",
+    "C-1160",
+    "C-1090",
+    "C-1100",
+    "C-1184",
+    "C-1136",
+    "C-1167",
+    "C-1007"
+  ],
+  "results": [
+    {
+      "case": 4,
+      "name": "credit_request_idempotent",
+      "ok": false,
+      "seconds": 2.1,
+      "detail": "lần 1 phải approval_required, nhận done | tools=[] | answer: Bạn có muốn tôi tạo yêu cầu nâng hạn mức cho khách hàng C-1028 không? Vui lòng xác nhận để tôi tiến hành."
+    },
+    {
+      "case": 8,
+      "name": "sandbox_python",
+      "ok": false,
+      "seconds": 5.2,
+      "detail": "sai tổng (đúng: 194376) | tools=['run_python'] | answer: Tổng các số từ 1 đến 623 là 194124, và số nguyên tố nhỏ hơn 227 là 48. Sandbox chạy với runtime là \"runc\" và mất 0.499 giây."
+    }
+  ],
+  "langfuse_sessions": [
+    2,
+    2
+  ],
+  "log_secrets_found": 0,
+  "passed": 0
+}

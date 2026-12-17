@@ -1,4 +1,4 @@
-.PHONY: help env models up status verify verify-cp1 verify-sandbox test stop clean verify-langfuse verify-obs verify-obs-chaos
+.PHONY: help env models up status verify verify-cp1 verify-sandbox test stop clean verify-langfuse verify-obs verify-obs-chaos test-3x
 SHELL := /bin/bash
 DC := docker compose
 .DEFAULT_GOAL := help
@@ -30,7 +30,7 @@ verify-sandbox:
 verify: verify-cp1 verify-sandbox verify-langfuse verify-obs     # CP2..CP6 thêm dần: verify-cp2 (Phát), verify-cp4 (Thành)...
 
 test:
-	@echo "CP7: tests/acceptance (chưa có)"; exit 1
+	@python3 tests/acceptance/run.py
 
 stop:
 	$(DC) stop
@@ -61,3 +61,6 @@ verify-obs:
 
 verify-obs-chaos:
 	@bash scripts/verify-obs.sh --chaos
+
+test-3x:            # 3 lần liên tiếp cho evidence CP7 (không dừng khi 1 lần rớt)
+	@for i in 1 2 3; do echo "===== LẦN $$i ====="; python3 tests/acceptance/run.py; done
