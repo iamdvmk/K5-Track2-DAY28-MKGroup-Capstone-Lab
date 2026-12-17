@@ -1,28 +1,28 @@
 
 === Thời điểm / commit ===
-2026-12-17T21:10:06+07:00
-ce58cf4
-NAME                     STATUS                        PORTS
-vin-day28-grafana-1      Up About a minute (healthy)   127.0.0.1:28105->3000/tcp
-vin-day28-prometheus-1   Up About a minute (healthy)   127.0.0.1:28106->9090/tcp
+2026-12-17T22:14:43+07:00
+43f577e
+NAME                     STATUS                    PORTS
+vin-day28-grafana-1      Up 14 minutes (healthy)   127.0.0.1:28105->3000/tcp
+vin-day28-prometheus-1   Up 14 minutes (healthy)   127.0.0.1:28106->9090/tcp
 
 === Chaos: tắt pipeline -> ScrapeDown{job=pipeline} phải firing ===
 []
-  2026-12-17T21:10:08+07:00 đã dừng pipeline
-  +2s ScrapeDown(pipeline)=none
-  +12s ScrapeDown(pipeline)=none
-  +22s ScrapeDown(pipeline)=pending
-  +32s ScrapeDown(pipeline)=pending
-  +42s ScrapeDown(pipeline)=pending
-  +52s ScrapeDown(pipeline)=pending
-  +62s ScrapeDown(pipeline)=pending
-  +72s ScrapeDown(pipeline)=pending
-  +82s ScrapeDown(pipeline)=firing
-  [OK] ScrapeDown firing sau 82 s
+  2026-12-17T22:14:44+07:00 đã dừng pipeline
+  +1s ScrapeDown(pipeline)=none
+  +11s ScrapeDown(pipeline)=none
+  +21s ScrapeDown(pipeline)=pending
+  +31s ScrapeDown(pipeline)=pending
+  +41s ScrapeDown(pipeline)=pending
+  +51s ScrapeDown(pipeline)=pending
+  +61s ScrapeDown(pipeline)=pending
+  +71s ScrapeDown(pipeline)=pending
+  +81s ScrapeDown(pipeline)=firing
+  [OK] ScrapeDown firing sau 81 s
 [{"alert":"PipelineStalled","job":"","state":"pending"},{"alert":"ScrapeDown","job":"pipeline","state":"firing"}]
 
 === Bật lại pipeline -> alert phải hết ===
-  2026-12-17T21:11:30+07:00 đã bật pipeline
+  2026-12-17T22:16:06+07:00 đã bật pipeline
   +2s ScrapeDown(pipeline)=firing
   +12s ScrapeDown(pipeline)=firing
   +22s ScrapeDown(pipeline)=none
