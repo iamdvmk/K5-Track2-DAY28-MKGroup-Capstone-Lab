@@ -1,0 +1,49 @@
+
+=== Thời điểm / commit ===
+2026-12-17T20:41:03+07:00
+8c6d7fc
+
+=== Container observability ===
+NAME                          STATUS                    PORTS
+vin-day28-clickhouse-1        Up 13 minutes (healthy)   8123/tcp, 9000/tcp, 9009/tcp
+vin-day28-langfuse-web-1      Up 12 minutes (healthy)   127.0.0.1:28109->3000/tcp
+vin-day28-langfuse-worker-1   Up 7 minutes (healthy)    3030/tcp
+vin-day28-redis-1             Up 21 minutes (healthy)   6379/tcp
+
+=== ClickHouse / Redis ===
+  [OK] clickhouse ping
+  [OK] redis ping (có mật khẩu)
+  [OK] redis từ chối khi thiếu mật khẩu
+
+=== Langfuse web health + xác thực API ===
+{"status":"OK","version":"3.227.1"}
+không key: 401
+  [OK] API từ chối khi thiếu key
+[{"id":"day28-capstone","name":"day28-capstone"}]
+  [OK] project day28-capstone khởi tạo qua env
+
+=== Ghi trace thử qua Ingestion API (trace + span TOOL) ===
+{"successes":2,"errors":0}
+  [OK] trace selftest đã vào ClickHouse (worker xử lý được)
+{"name":"day28-selftest","sessionId":"selftest:cp6","observations":["TOOL selftest"]}
+
+=== Trace từ LiteLLM (callback langfuse) ===
+{"answer":"Chào!","usage":{"completion_tokens":3,"prompt_tokens":16,"total_tokens":19,"completion_tokens_details":{"accepted_prediction_tokens":0,"audio_tokens":0,"reasoning_tokens":0,"rejected_prediction_tokens":0},"prompt_tokens_details":{"audio_tokens":0,"cached_tokens":0}}}
+  [OK] LiteLLM đẩy trace lên Langfuse
+{"name":"day28-litellm-selftest","sessionId":"selftest:cp6","totalCost":0.0000042,"latency":2.459}
+
+=== RAM thực tế (docker stats) ===
+NAME                          MEM USAGE / LIMIT   CPU %
+vin-day28-clickhouse-1        276MiB / 1.5GiB     4.46%
+vin-day28-langfuse-web-1      984MiB / 1.25GiB    88.65%
+vin-day28-langfuse-worker-1   318MiB / 1GiB       1.83%
+vin-day28-litellm-1           1.181GiB / 2GiB     0.11%
+vin-day28-minio-1             168MiB / 800MiB     7.61%
+vin-day28-postgres-1          116.1MiB / 1GiB     0.01%
+vin-day28-qdrant-1            70.52MiB / 1GiB     0.03%
+vin-day28-redis-1             13.21MiB / 256MiB   0.33%
+vin-day28-vllm-embedding-1    3.613GiB / 5GiB     0.47%
+TỔNG ĐANG DÙNG: 6.7 GiB
+
+=== KẾT QUẢ ===
+LANGFUSE ĐẠT
