@@ -48,7 +48,9 @@ def observation(name, user, thread, kind='span'):
         yield None
         return
     from langfuse import get_client, propagate_attributes
-    with propagate_attributes(user_id=user, session_id=f'{user}:{thread}'):
+    # trace_name cố định: span tool lồng bên trong gọi lại propagate_attributes,
+    # thiếu tham số này thì tên trace bị xoá trống (Langfuse SDK 4.x)
+    with propagate_attributes(user_id=user, session_id=f'{user}:{thread}', trace_name='agent-chat'):
         with get_client().start_as_current_observation(name=name, as_type=kind) as span:
             yield span
 
