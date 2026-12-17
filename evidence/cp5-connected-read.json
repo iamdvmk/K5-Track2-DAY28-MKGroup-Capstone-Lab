@@ -1,7 +1,7 @@
 {
-  "utc": "2026-12-16T18:24:13.491872+00:00",
+  "utc": "2026-12-17T14:01:01.323652+00:00",
   "case": "read",
-  "provider_model": "gemini/gemini-3.5-flash-lite",
+  "provider_model": "openai/gpt-4o-mini",
   "checks": [
     {
       "check": "backend_viewer_denied",
@@ -12,9 +12,9 @@
       "question": "Hạn mức tín dụng hiện tại của C-1001 là bao nhiêu?",
       "role": "analyst",
       "response": {
-        "thread_id": "aeb556a7585b49a2af8157b059ec03a6",
+        "thread_id": "d84fc4ef58834975be84698d0fa5a038",
         "status": "done",
-        "answer": "Hạn mức tín dụng hiện tại của khách hàng C-1001 (Công ty TNHH Việt Thành 001) là **115.000.000 VND** (Nguồn: CRM, cập nhật lúc 2026-11-28T02:14:00Z).",
+        "answer": "Hạn mức tín dụng hiện tại của C-1001 (Công ty TNHH Việt Thành 001) là 115.000.000 VND.",
         "tool_calls": [
           "read_crm"
         ],
@@ -26,9 +26,9 @@
       "question": "Doanh thu xác nhận của C-1001 và dữ liệu lấy từ phiên bản nào? Nêu runId COMPLETE mới nhất của gold và publish, phân biệt với pipeline tài liệu.",
       "role": "analyst",
       "response": {
-        "thread_id": "ae85500293b54292bbda031b7a727d1a",
+        "thread_id": "ba37e88e91c54915830148369a151df8",
         "status": "done",
-        "answer": "- Doanh thu xác nhận của khách hàng **C-1001**: **3.657.000.000 VND** (với 6 đơn hàng xác nhận, phiên bản Gold `gold_version: 0`).\n- Các runId `COMPLETE` mới nhất của pipeline dữ liệu kinh doanh (phân biệt với pipeline tài liệu `docs_*`):\n  - **Gold**: `5d2a52e3-92a0-50e7-bcff-b19b97823409`\n  - **Publish**: `8205842b-8e45-5769-97f6-e66da3f82f4d`",
+        "answer": "Doanh thu xác nhận của khách hàng C-1001 là 3,657,000,000 VND với 6 đơn hàng đã xác nhận. Dữ liệu này được lấy từ phiên bản gold 0.\n\nThông tin runId mới nhất của các job là:\n- Gold: runId **9ef9541c-8931-53a1-bb62-386111a95bab** (COMPLETE)\n- Publish: runId **45f61fc3-acca-5f3d-8de6-12b4ddde9d68** (COMPLETE)\n\nCác job tài liệu không được gọi là nguồn hoặc bước công bố doanh thu.",
         "tool_calls": [
           "query_gold",
           "get_lineage"
