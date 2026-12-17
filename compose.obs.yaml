@@ -122,7 +122,7 @@ services:
       HOSTNAME: 0.0.0.0
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
       LANGFUSE_S3_MEDIA_UPLOAD_INTERNAL_ENDPOINT: http://minio:9000
-      NODE_OPTIONS: --max-old-space-size=768
+      NODE_OPTIONS: --max-old-space-size=1280
       # Khởi tạo sẵn org/project/key/user (không bấm tay trên UI)
       LANGFUSE_INIT_ORG_ID: day28
       LANGFUSE_INIT_ORG_NAME: Day28 MKGroup
@@ -141,7 +141,7 @@ services:
       redis: { condition: service_healthy }
     networks: [core-net, obs-net, agents-net]
     ports: ["127.0.0.1:28109:3000"]
-    mem_limit: 1280m          # đặc tả 3 GiB
+    mem_limit: 1792m          # đặc tả 3 GiB; 1,25 GiB bị OOM khi chạy make test
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/public/health || exit 1"]
       interval: 15s

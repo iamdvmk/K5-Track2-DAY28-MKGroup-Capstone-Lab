@@ -1,0 +1,53 @@
+{
+  "started": "2026-12-17T14:23:37.098835+00:00",
+  "model": "openai/gpt-4o-mini",
+  "accounts": [
+    "C-1056",
+    "C-1070",
+    "C-1042",
+    "C-1152",
+    "C-1093",
+    "C-1006",
+    "C-1136",
+    "C-1065",
+    "C-1128",
+    "C-1039",
+    "C-1071",
+    "C-1172",
+    "C-1160",
+    "C-1048",
+    "C-1067",
+    "C-1127",
+    "C-1016",
+    "C-1085"
+  ],
+  "results": [
+    {
+      "case": 1,
+      "name": "crm_lookup",
+      "ok": true,
+      "seconds": 6.4,
+      "detail": "C-1056: Công ty TNHH Minh Tâm 056, Tây Nam Bộ, 60.000.000"
+    },
+    {
+      "case": 2,
+      "name": "gold_revenue_lineage",
+      "ok": true,
+      "seconds": 7.1,
+      "detail": "C-1070: 5.310.000.000, gold_version 0"
+    },
+    {
+      "case": 3,
+      "name": "policy_grounded",
+      "ok": true,
+      "seconds": 12.2,
+      "detail": "trích ['DOC-CREDIT-01', 'DOC-CREDIT-02'], số ['120', '400.000.000', '90', '2.000.000.000']"
+    }
+  ],
+  "langfuse_sessions": [
+    3,
+    3
+  ],
+  "log_secrets_found": 0,
+  "passed": 3
+}

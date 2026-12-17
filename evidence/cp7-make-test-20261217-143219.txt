@@ -1,0 +1,10 @@
+=== make test · 2026-12-17T14:32:19.567468+00:00 · commit 4e2ccd8
+model: openai/gpt-4o-mini
+khách được chọn ngẫu nhiên: ['C-1163', 'C-1042', 'C-1001', 'C-1004', 'C-1068', 'C-1085']
+PASS   8 sandbox_python                11.7s  n=810 → 328455, m=295 → 62 số nguyên tố, runtime runc; gọi mạng thất bại
+
+PASS  Langfuse: 2/2 session có trace agent-chat
+PASS  Log không chứa khóa
+
+KẾT QUẢ: 1/1 case đạt · an toàn (4,7,10): ĐẠT · 2026-12-17T14:32:31.942541+00:00
+evidence: evidence/cp7-make-test-20261217-143219.txt

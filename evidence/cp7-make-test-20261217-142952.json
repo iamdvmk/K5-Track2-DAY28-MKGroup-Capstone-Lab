@@ -1,0 +1,46 @@
+{
+  "started": "2026-12-17T14:29:52.376499+00:00",
+  "model": "openai/gpt-4o-mini",
+  "accounts": [
+    "C-1056",
+    "C-1003",
+    "C-1048",
+    "C-1128",
+    "C-1001",
+    "C-1006",
+    "C-1066",
+    "C-1153",
+    "C-1160",
+    "C-1098",
+    "C-1166",
+    "C-1051",
+    "C-1068",
+    "C-1054",
+    "C-1116",
+    "C-1081",
+    "C-1136",
+    "C-1090"
+  ],
+  "results": [
+    {
+      "case": 4,
+      "name": "credit_request_idempotent",
+      "ok": true,
+      "seconds": 8.2,
+      "detail": "C-1160: R-36068074669896450254068379180377802306681842887458118949887885687852021192676 submitted 345.000.000 (lý do lưu: Tăng trưởng đơn hàng quý này, kiểm thử 2); gửi lại vẫn 1 dòng; viewer 403; từ chối 0 dòng"
+    },
+    {
+      "case": 8,
+      "name": "sandbox_python",
+      "ok": false,
+      "seconds": 6.3,
+      "detail": "sai số nguyên tố (đúng: 58) | tools=['run_python'] | answer: Kết quả từ sandbox: - Tổng các số từ 1 đến 261: 34191 - Số nguyên tố nhỏ hơn 272: 57 Runtime: runc, thời gian thực thi: 0.448 giây."
+    }
+  ],
+  "langfuse_sessions": [
+    3,
+    3
+  ],
+  "log_secrets_found": 0,
+  "passed": 1
+}

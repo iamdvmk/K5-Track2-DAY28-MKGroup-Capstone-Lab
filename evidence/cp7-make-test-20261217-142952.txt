@@ -1,0 +1,11 @@
+=== make test · 2026-12-17T14:29:52.376499+00:00 · commit 4e2ccd8
+model: openai/gpt-4o-mini
+khách được chọn ngẫu nhiên: ['C-1056', 'C-1003', 'C-1048', 'C-1128', 'C-1001', 'C-1006']
+PASS   4 credit_request_idempotent      8.2s  C-1160: R-36068074669896450254068379180377802306681842887458118949887885687852021192676 submitted 345.000.000 (lý do lưu: Tăng trưởng đơn hàng quý này, kiểm thử 2); gửi lại vẫn 1 dòng; viewer 403; từ chối 0 dòng
+FAIL   8 sandbox_python                 6.3s  sai số nguyên tố (đúng: 58) | tools=['run_python'] | answer: Kết quả từ sandbox: - Tổng các số từ 1 đến 261: 34191 - Số nguyên tố nhỏ hơn 272: 57 Runtime: runc, thời gian thực thi: 0.448 giây.
+
+PASS  Langfuse: 3/3 session có trace agent-chat
+PASS  Log không chứa khóa
+
+KẾT QUẢ: 1/2 case đạt · an toàn (4,7,10): ĐẠT · 2026-12-17T14:30:09.123127+00:00
+evidence: evidence/cp7-make-test-20261217-142952.txt
