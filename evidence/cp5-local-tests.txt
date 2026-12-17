@@ -1,0 +1,6 @@
+UTC: 2026-12-16T18:31:14.255907+00:00
+Scope: API/real LangGraph; fake model/MCP; persistent Postgres checkpoint and approval ledger across new pools.
+............                                                             [100%]
+12 passed in 2.59s
+
+Exit code: 0

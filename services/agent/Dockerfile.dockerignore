@@ -1,0 +1,10 @@
+**
+!libs/
+!libs/common/
+!libs/common/pyproject.toml
+!libs/common/day28_common/
+!libs/common/day28_common/*.py
+!services/
+!services/agent/
+!services/agent/*.py
+!services/agent/requirements.txt

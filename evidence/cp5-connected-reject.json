@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-16T18:23:52.889384+00:00",
+  "case": "reject",
+  "provider_model": "gemini/gemini-3.5-flash-lite",
+  "checks": [
+    {
+      "check": "backend_viewer_denied",
+      "result": "passed"
+    },
+    {
+      "check": "chat",
+      "question": "Tạo yêu cầu nâng hạn mức mới 127500000 VND cho C-1001, lý do: kiểm thử CP5 18bfe576.",
+      "role": "analyst",
+      "response": {
+        "thread_id": "129b73c4ed9d4b6a8028491c12bd49d3",
+        "status": "approval_required",
+        "answer": "Xác nhận tạo yêu cầu submitted trong ERP? Hạn mức CRM chưa thay đổi.",
+        "tool_calls": [],
+        "denied_tools": [],
+        "interrupt": {
+          "action": "create_credit_request",
+          "reason": "kiểm thử CP5 18bfe576",
+          "account_id": "C-1001",
+          "requested_vnd": 127500000,
+          "message": "Xác nhận tạo yêu cầu submitted trong ERP? Hạn mức CRM chưa thay đổi."
+        }
+      }
+    },
+    {
+      "check": "resume",
+      "approve": false,
+      "response": {
+        "thread_id": "129b73c4ed9d4b6a8028491c12bd49d3",
+        "status": "done",
+        "answer": "TỪ CHỐI: người dùng không duyệt; không có bản ghi mới.",
+        "tool_calls": [],
+        "denied_tools": []
+      },
+      "new_rows": 0
+    },
+    {
+      "check": "approval_boundary",
+      "result": "passed"
+    },
+    {
+      "check": "result",
+      "result": "passed",
+      "scope": "One connected smoke, not CP7 three-run acceptance"
+    }
+  ]
+}
